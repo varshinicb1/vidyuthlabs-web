@@ -352,7 +352,7 @@ export function AnalyteX() {
             {screenState === 'SYNCING' && (
               <group>
                 <Text position={[0, 0.15, 0]} fontSize={0.16} color="#00ffcc" letterSpacing={0.05}>SYNCING TO MOBILE</Text>
-                <Text position={[0, -0.1, 0]} fontSize={0.09} color="gray">BLE Connected</Text>
+                <Text position={[0, -0.1, 0]} fontSize={0.09} color="gray">Phone connected</Text>
                 <group ref={syncRef} position={[0, 0.45, 0]}>
                   <mesh><ringGeometry args={[0.08, 0.12, 32, 1, 0, Math.PI * 1.5]} /><meshBasicMaterial color="#00ffcc" /></mesh>
                   <mesh position={[0, 0.1, 0]}><circleGeometry args={[0.02, 16]} /><meshBasicMaterial color="#00ffcc" /></mesh>
@@ -366,18 +366,18 @@ export function AnalyteX() {
             )}
             {screenState === 'RESULTS' && (
               <group>
-                <Text ref={biomarkerTextRef} position={[0, 0.75, 0]} fontSize={0.11} color="gray" letterSpacing={0.15}>CONTAMINANT DETECTED</Text>
+                <Text ref={biomarkerTextRef} position={[0, 0.75, 0]} fontSize={0.11} color="gray" letterSpacing={0.15}>ILLUSTRATION ONLY</Text>
                 <group position={[0, 0.1, 0]}>
                   <group ref={resultsScrollGroupRef} position={[0, -1.5, 0]}>
-                    <Text position={[0, 1.6, 0]} fontSize={0.12} color="#444">ARSENIC</Text>
+                    <Text position={[0, 1.6, 0]} fontSize={0.12} color="#444">CHLORINE</Text>
                     <Text position={[0, 1.2, 0]} fontSize={0.12} color="#444">CADMIUM</Text>
-                    <Text position={[0, 0.8, 0]} fontSize={0.12} color="#444">MERCURY</Text>
-                    <Text position={[0, 0.4, 0]} fontSize={0.12} color="#444">COPPER</Text>
+                    <Text position={[0, 0.8, 0]} fontSize={0.12} color="#444">SALTS (TDS)</Text>
+                    <Text position={[0, 0.4, 0]} fontSize={0.12} color="#444">pH</Text>
                     <group position={[0, 0, 0]}>
                       <Text ref={troponinTextRef} position={[0, 0, 0]} fontSize={0.22} color="#00ffcc" letterSpacing={0.05}>LEAD (Pb)</Text>
                       <mesh ref={resultBoxRef} position={[0, -0.5, 0]}><planeGeometry args={[1.5, 0.45]} /><meshBasicMaterial color="#00ffcc" transparent opacity={0.15} /></mesh>
                       <Text ref={concentrationTextRef} position={[0, -0.5, 0]} fontSize={0.22} color="white" letterSpacing={0.05}>12 ppb</Text>
-                      <Text ref={warningRef} position={[0, -1.0, 0]} fontSize={0.08} color="#ff3366" letterSpacing={0.05}>EXCEEDS SAFE LIMIT (10 ppb)</Text>
+                      <Text ref={warningRef} position={[0, -1.0, 0]} fontSize={0.08} color="#ff3366" letterSpacing={0.05}>ABOVE THE LIMIT (10 ppb)</Text>
                     </group>
                   </group>
                 </group>
@@ -397,15 +397,15 @@ export function AnalyteX() {
         <group ref={hudRef}>
           <group position={[1.5, 1, 0.5]}>
             <Line points={[[0, 0, 0], [-0.5, -0.5, -0.2]]} color="#00ffcc" lineWidth={1} transparent opacity={0.5} />
-            <Text position={[0.1, 0, 0]} fontSize={0.08} color="#00ffcc" anchorX="left">ALUMINUM 6061 CHASSIS</Text>
+            <Text position={[0.1, 0, 0]} fontSize={0.08} color="#00ffcc" anchorX="left">FITS A POCKET</Text>
           </group>
           <group position={[-1.5, 0, 0.5]}>
             <Line points={[[0, 0, 0], [0.5, 0.2, -0.2]]} color="#00ffcc" lineWidth={1} transparent opacity={0.5} />
-            <Text position={[-0.1, 0, 0]} fontSize={0.08} color="#00ffcc" anchorX="right">2.8" TOUCHSCREEN</Text>
+            <Text position={[-0.1, 0, 0]} fontSize={0.08} color="#00ffcc" anchorX="right">LIVE READOUT</Text>
           </group>
           <group position={[1.5, -1.2, 0.5]}>
             <Line points={[[0, 0, 0], [-0.5, 0.2, -0.2]]} color="#00ffcc" lineWidth={1} transparent opacity={0.5} />
-            <Text position={[0.1, 0, 0]} fontSize={0.08} color="#00ffcc" anchorX="left">TACTILE CONTROLS</Text>
+            <Text position={[0.1, 0, 0]} fontSize={0.08} color="#00ffcc" anchorX="left">SIMPLE CONTROLS</Text>
           </group>
         </group>
         <mesh ref={scannerRef} position={[0, 0.5, 0.35]} visible={false}>

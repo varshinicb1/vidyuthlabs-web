@@ -43,7 +43,7 @@ ${keywords ? `  <meta name="keywords" content="${esc(keywords)}" />\n` : ''}  <m
   <meta property="og:description" content="${esc(description)}" />
   <meta property="og:url" content="${url}" />
   <meta property="og:image" content="${img}" />
-  <meta property="og:image:alt" content="${esc(imageAlt || 'VidyuthLabs portable potentiostat with a gold screen-printed electrode sensor')}" />
+  <meta property="og:image:alt" content="${esc(imageAlt || 'VidyuthLabs AnalyteX pocket reader with a sensor strip')}" />
   <meta property="og:locale" content="en_IN" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="${esc(title)}" />
@@ -135,7 +135,7 @@ ${related.map((p) => `        <li><a href="/blog/${p.slug}/">${esc(p.title)}</a>
 function indexPage() {
   const body = `
     <p class="eyebrow">VidyuthLabs Blog</p>
-    <h1>Field electrochemistry, sensors and safe water, food and soil</h1>
+    <h1>Field electrochemistry and testing of water, food and soil</h1>
     <p class="lede">Guides and news from VidyuthLabs on portable potentiostats, screen-printed electrode sensors, and testing for heavy metals and other contaminants.</p>
     <ul class="posts">
 ${POSTS.map(

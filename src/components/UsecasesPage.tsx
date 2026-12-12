@@ -42,12 +42,12 @@ export function UsecasesPage({ onBack, onPreorder }: { onBack: () => void; onPre
             </button>
             <div className="text-gold-400 font-black text-xs uppercase tracking-[0.3em] mb-3">The Sensor Catalogue</div>
             <h1 className="text-5xl md:text-7xl font-black text-white tracking-tighter leading-none mb-4 uppercase italic">
-              One Device.<br /><span className="text-gold-400">Every Sensor.</span>
+              One Reader.<br /><span className="text-gold-400">Many Tests.</span>
             </h1>
             <p className="text-lg text-gray-400 max-w-2xl font-medium">
-              The bare board is a gold ENIG screen-printed electrode. We coat the working electrode with
-              different nanomaterials to unlock each application — so a single AnalyteX becomes a whole
-              shelf of instruments. Drag any sensor to inspect it, then reserve your kit.
+              Every test has its own sensor strip, so one AnalyteX can run many tests. All of them are in
+              development: the methods are built on published lab work and simulated, not yet
+              lab-validated. Drag any sensor to inspect it, then reserve your kit.
             </p>
           </div>
           <div className="shrink-0">

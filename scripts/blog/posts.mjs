@@ -14,7 +14,7 @@ export const POSTS = [
     imageAlt: 'The VidyuthLabs team with faculty at the MEMS, Microfluidics and Nanoelectronics lab, BITS Pilani Hyderabad Campus',
     keywords: 'VidyuthLabs BITS Pilani, BITS Pilani Hyderabad collaboration, portable potentiostat research, heavy metal sensor India, electrochemical sensor startup',
     body: `
-<p class="lede">VidyuthLabs is collaborating with <strong>BITS Pilani, Hyderabad Campus</strong> to take portable electrochemistry from the lab bench to the field. The work centres on our AnalyteX portable potentiostat and its applications, starting with sensors that detect heavy metals and other contaminants in water, food and soil.</p>
+<p class="lede">VidyuthLabs is collaborating with <strong>BITS Pilani, Hyderabad Campus</strong> to take portable electrochemistry from the lab bench to the field. The work centres on our AnalyteX portable potentiostat and its applications, starting with sensors for heavy metals and other contaminants in water, food and soil.</p>
 
 <figure>
   <img src="/images/vidyuthlabs-bits-pilani-hyderabad-1280.webp" srcset="/images/vidyuthlabs-bits-pilani-hyderabad-800.webp 800w, /images/vidyuthlabs-bits-pilani-hyderabad-1280.webp 1280w" sizes="(max-width: 760px) 100vw, 720px" width="1280" height="960" alt="The VidyuthLabs team with faculty at the MEMS, Microfluidics and Nanoelectronics lab, BITS Pilani Hyderabad Campus" />
@@ -28,12 +28,12 @@ export const POSTS = [
 <h2>What we are working on</h2>
 <ul>
   <li><strong>Portable potentiostat applications.</strong> Using the AnalyteX handheld potentiostat to run cyclic voltammetry (CV), differential pulse voltammetry (DPV) and electrochemical impedance spectroscopy (EIS) in the field.</li>
-  <li><strong>Heavy-metal sensors.</strong> Nanomaterial-coated screen-printed electrodes for metals such as lead, cadmium, mercury and arsenic in drinking water.</li>
+  <li><strong>Heavy-metal sensors.</strong> Screen-printed electrode sensors for lead and cadmium in drinking water, with mercury and arsenic as research tracks.</li>
   <li><strong>Food, soil and other contamination.</strong> Extending the same one-device, swap-the-sensor approach to food safety and agricultural testing.</li>
 </ul>
 
 <h2>What it means for users</h2>
-<p>Our aim is simple: one affordable handheld instrument, with a sensor for each test, that gives lab-grade electrochemical measurements wherever the sample is. Water utilities, food and seafood businesses, farmers, environmental agencies and research labs should be able to test on the spot instead of waiting on a distant lab.</p>
+<p>Our aim is simple: one affordable handheld instrument, with a sensor for each test, that brings published lab methods to wherever the sample is. Water utilities, food and seafood businesses, farmers, environmental agencies and research labs should be able to test on the spot instead of waiting on a distant lab.</p>
 
 <div class="card">
   <p><strong>Work with us.</strong> If you are a researcher, a lab or an organisation that needs field testing for water, food or soil, we would like to hear from you.</p>
@@ -91,7 +91,7 @@ export const POSTS = [
 </ul>
 
 <h2>AnalyteX: our portable potentiostat</h2>
-<p>AnalyteX is the handheld potentiostat we are building at VidyuthLabs. It has an optional 2.8-inch touchscreen, Bluetooth Low Energy and USB, and runs CV, DPV and EIS. It pairs with NanoX screen-printed electrodes, each coated with a nanomaterial chosen for a specific test, and a mobile app that turns raw signals into clear results. One device covers many applications: you change the sensor, not the instrument.</p>
+<p>AnalyteX is the handheld potentiostat we are building at VidyuthLabs. It runs CV, DPV and EIS, pairs with a NanoX sensor strip for each test, and shows results in a mobile app. One device is designed to cover many applications: you change the sensor, not the instrument. AnalyteX is in development, and its tests are not yet lab-validated.</p>
 
 <div class="card">
   <p><strong>AnalyteX is open for pre-order.</strong> Tell us your application and we will recommend the right sensor.</p>
@@ -154,7 +154,7 @@ export const POSTS = [
 <p>On-site electrochemical screening does not replace accredited laboratory testing. It makes testing frequent and fast enough to catch problems early, and sends only the samples that matter to the lab.</p>
 
 <h2>How VidyuthLabs approaches it</h2>
-<p>Our AnalyteX handheld potentiostat runs voltammetric methods on NanoX screen-printed electrodes, each coated with nanomaterials for a specific test, including sensors aimed at lead, cadmium, mercury and arsenic. Results show in the mobile app, or on the optional screen. We are developing these applications in collaboration with <a href="/blog/vidyuthlabs-bits-pilani-hyderabad-collaboration/">BITS Pilani, Hyderabad Campus</a>.</p>
+<p>We are developing an on-site screen for lead and cadmium in drinking water on our AnalyteX handheld potentiostat, read against the BIS IS 10500 limits. Mercury and arsenic are research tracks. The method is not yet lab-validated. We are developing these applications in collaboration with <a href="/blog/vidyuthlabs-bits-pilani-hyderabad-collaboration/">BITS Pilani, Hyderabad Campus</a>.</p>
 
 <div class="card">
   <p><strong>Need to test water for heavy metals?</strong> Tell us which metals and what kind of water, and we will tell you which sensor fits.</p>
@@ -212,7 +212,7 @@ export const POSTS = [
 </ul>
 
 <h2>NanoX: our screen-printed sensors</h2>
-<p>NanoX is the VidyuthLabs family of gold ENIG screen-printed electrodes, with CE, WE and RE contacts on a single strip. Each NanoX sensor is coated with nanomaterials chosen for its application and clicks straight into the <a href="/blog/what-is-a-portable-potentiostat/">AnalyteX portable potentiostat</a>.</p>
+<p>NanoX is the VidyuthLabs family of sensor strips, in development. Each test has its own strip, which clicks straight into the <a href="/blog/what-is-a-portable-potentiostat/">AnalyteX portable potentiostat</a>.</p>
 
 <div class="card">
   <p><strong>Looking for a sensor for a specific test?</strong> Browse the catalogue on our homepage or write to us.</p>
@@ -301,7 +301,7 @@ export const POSTS = [
 </ul>
 
 <h2>How VidyuthLabs approaches it</h2>
-<p>The AnalyteX portable potentiostat uses one instrument for every application. For soil and food, the NanoX sensor and the method change while the device stays the same. We are developing these applications with <a href="/blog/vidyuthlabs-bits-pilani-hyderabad-collaboration/">BITS Pilani, Hyderabad Campus</a>.</p>
+<p>The AnalyteX portable potentiostat is designed as one instrument for many applications. For soil and food, the NanoX sensor and the method change while the device stays the same. We are developing these applications with <a href="/blog/vidyuthlabs-bits-pilani-hyderabad-collaboration/">BITS Pilani, Hyderabad Campus</a>.</p>
 
 <div class="card">
   <p><strong>Agriculture, food processing or environmental testing?</strong> Tell us what you need to measure.</p>

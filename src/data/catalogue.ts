@@ -1,11 +1,11 @@
 /**
- * SPE (screen-printed electrode) catalogue.
+ * Sensor catalogue.
  *
- * One device, interchangeable nanomaterial-coated sensors. Copy here is written
- * to (a) rank for high-intent, global search queries and (b) convert visitors
- * into pre-orders. Each entry stays within what a compact, battery-powered
- * electrochemical analyser realistically does best: trace-level stripping
- * voltammetry and CV/DPV/EIS screening on small sample volumes.
+ * One reader, a sensor strip for each test. Copy here says only what the test
+ * definitions support: every test is in development, each is a screen (alerts
+ * and unclear results go to a laboratory), and times are design estimates
+ * from the definitions, not measurements. Mercury and arsenic in water are
+ * research use only.
  */
 
 export interface SpeItem {
@@ -24,7 +24,7 @@ export interface SpeItem {
   techniques: string;
   /** crawlable, keyword-rich paragraph */
   description: string;
-  /** 3-4 concrete reasons to buy */
+  /** three concrete uses */
   whyBuy: string[];
   /** who it's for */
   forWho: string;
@@ -40,15 +40,15 @@ export const CATALOGUE: SpeItem[] = [
     slug: 'water-heavy-metals',
     code: 'HM-W1',
     title: 'Water & Heavy Metals',
-    tagline: 'Detect lead, cadmium, mercury and arsenic in water — on-site, in minutes.',
-    analytes: 'Pb²⁺ · Cd²⁺ · Hg²⁺ · As³⁺',
+    tagline: 'In development: on-site screening of drinking water for lead and cadmium.',
+    analytes: 'Lead · Cadmium · research use only: Mercury, Arsenic',
     techniques: 'Anodic Stripping Voltammetry',
     description:
-      'A bismuth/nanomaterial-modified screen-printed electrode tuned for anodic stripping voltammetry of toxic heavy metals in drinking water, groundwater and wastewater. Drop your sample, run the pre-loaded method, and read trace-level lead, cadmium, mercury and arsenic in the app, or on the optional screen — no benchtop instrument, no shipping samples to a lab.',
+      'Designed to screen drinking water for lead and cadmium against the BIS IS 10500 limits, in about 25 minutes per test once the sample is acidified. A result above the limit, or too close to call, goes to a laboratory. Separate quick checks cover dissolved salts, free chlorine and pH. Mercury and arsenic are research use only.',
     whyBuy: [
-      'Screen contamination where it happens — wells, taps, rivers and treatment lines — instead of waiting days for a lab.',
-      'Trace-level sensitivity for the metals that matter most in drinking-water safety.',
-      'Pre-calibrated methods mean field staff get answers without electrochemistry expertise.',
+      'Screen wells, taps and treatment lines where the water is.',
+      'A result against the limit, shown with its uncertainty.',
+      'The app guides every step, from sample to result.',
     ],
     forWho: 'Water utilities · NGOs · environmental agencies · field researchers',
     coating: '#2aa9ff',
@@ -59,17 +59,17 @@ export const CATALOGUE: SpeItem[] = [
     slug: 'food-heavy-metals',
     code: 'HM-F1',
     title: 'Food Safety — Heavy Metals',
-    tagline: 'Portable heavy-metal screening for rice, spices, produce and edible oils.',
-    analytes: 'Pb²⁺ · Cd²⁺ · As³⁺',
+    tagline: 'In development: a lead screen for turmeric and chilli powder.',
+    analytes: 'Lead',
     techniques: 'Anodic Stripping Voltammetry',
     description:
-      'A food-matrix screen-printed electrode for rapid heavy-metal screening in prepared and digested food samples. Built for buyers and QC teams who need to flag contaminated rice, spices, produce or edible oil at intake — a fast, low-cost first line of defence before expensive confirmatory testing.',
+      'Designed to flag turmeric and chilli powder with lead above the FSSAI limit of 10 mg/kg, in about 32 minutes per sample. It is a screen, not a compliance test: an alert goes to a laboratory, and export limits need a laboratory test. Added colour is not tested.',
     whyBuy: [
-      'Catch contaminated lots at intake instead of after they reach shelves.',
-      'Cut confirmatory-lab spend by screening first and sending only suspect samples.',
-      'Portable enough to run at farms, markets, warehouses and processing lines.',
+      'Screen lots at intake, before they move on.',
+      'Choose which samples to send to the laboratory first.',
+      'Portable enough for markets, warehouses and processing units.',
     ],
-    forWho: 'Food processors · exporters · QC labs · market regulators',
+    forWho: 'Spice traders · brands · exporters · QC teams',
     coating: '#ffb020',
     accent: '255,176,32',
   },
@@ -78,17 +78,17 @@ export const CATALOGUE: SpeItem[] = [
     slug: 'seafood-formalin',
     code: 'FM-S1',
     title: 'Seafood Freshness & Formalin',
-    tagline: 'Screen fish and seafood for illegal formalin adulteration in seconds.',
-    analytes: 'Formaldehyde (formalin)',
-    techniques: 'Differential Pulse Voltammetry',
+    tagline: 'In development: screens for fish and seafood.',
+    analytes: 'Lead · Cadmium · research: Mercury, Histamine, Formalin',
+    techniques: 'Stripping Voltammetry',
     description:
-      'A dedicated formalin-detection screen-printed electrode for spotting formaldehyde used to fake freshness in fish and seafood. Designed for markets, ports and cold-chain checkpoints where inspectors need a portable, decisive yes/no on adulteration without a wet lab.',
+      'Designed to screen fish, crustaceans and bivalves for lead and cadmium against the FSSAI limits, in about 75 minutes including an acid digestion done by trained staff. Mercury, histamine and formalin screens are at an earlier, research stage. Fish makes some formaldehyde naturally, so a formalin screen can only flag levels above the natural range. An alert means hold the lot and send a sample to a laboratory.',
     whyBuy: [
-      'Expose formalin adulteration on the spot — at landing centres, wholesale markets and borders.',
-      'A clear electrochemical signal instead of subjective smell-and-look checks.',
-      'Rugged and pocket-portable for inspectors working away from any lab.',
+      'A number in place of a smell-and-look check.',
+      'Know which lots to hold and send to a laboratory.',
+      'Small enough for a mobile laboratory or a processing unit.',
     ],
-    forWho: 'Food-safety inspectors · seafood exporters · cold-chain QC · ports',
+    forWho: 'Food-safety laboratories · inspectors · exporters’ QC · researchers',
     coating: '#18c39a',
     accent: '24,195,154',
   },
@@ -97,17 +97,17 @@ export const CATALOGUE: SpeItem[] = [
     slug: 'soil-agriculture',
     code: 'AG-S1',
     title: 'Soil & Agriculture',
-    tagline: 'Field-test soil for heavy-metal contamination and nutrient screening.',
-    analytes: 'Pb²⁺ · Cd²⁺ · Cu²⁺ · nitrate screening',
-    techniques: 'Stripping Voltammetry · DPV',
+    tagline: 'In development: a lead screen for soil and compost.',
+    analytes: 'Lead · Salinity',
+    techniques: 'Stripping Voltammetry · Conductivity',
     description:
-      'A soil-extract screen-printed electrode for on-farm screening of heavy-metal contamination and key nutrient indicators. Helps agronomists and growers understand what is really in the ground — contamination hotspots and fertiliser response — without couriering samples to a distant soil lab.',
+      'Designed to screen soil and compost for acid-extractable lead against a screening level, in about an hour per test, with a separate salinity check. It is a screen, not a certified total-lead result: an alert is confirmed in a laboratory before anyone acts on it. Nutrient tests are a later track.',
     whyBuy: [
-      'Map contamination and nutrient status directly in the field, plot by plot.',
-      'Faster feedback loops for precision agriculture and remediation decisions.',
-      'Low per-test cost makes routine, wide-area screening actually affordable.',
+      'Screen plots and compost lots where they are.',
+      'Find the samples worth sending to a soil laboratory.',
+      'Keep a record of every test in the app.',
     ],
-    forWho: 'Agronomists · agri-input companies · research farms · soil labs',
+    forWho: 'Agronomists · research farms · compost makers · soil labs',
     coating: '#9bd14b',
     accent: '155,209,75',
   },
@@ -116,15 +116,15 @@ export const CATALOGUE: SpeItem[] = [
     slug: 'research-education',
     code: 'RX-01',
     title: 'Research & Education',
-    tagline: 'A pocket potentiostat for teaching and rapid method development.',
-    analytes: 'Bare & functionalised electrodes',
+    tagline: 'A pocket potentiostat for teaching and method development. In development.',
+    analytes: 'Your own electrodes and chemistries',
     techniques: 'CV · DPV · EIS',
     description:
-      'Bare ENIG and custom-functionalised screen-printed electrodes plus full CV, DPV and EIS on a device students and researchers can actually hold. Ideal for teaching electrochemistry hands-on, prototyping new sensor chemistries and running experiments outside the constraints of shared benchtop instruments.',
+      'Runs the standard voltammetry and impedance methods on a reader students and researchers can hold. For teaching electrochemistry hands-on and trying new sensor chemistries outside a shared benchtop instrument.',
     whyBuy: [
-      'Give every student a real instrument instead of queuing for one benchtop rig.',
-      'Prototype and characterise new electrode chemistries fast, at the bench or in the field.',
-      'Export raw data over USB and analyse it your way, with app-side analytics and AI insights.',
+      'Hands-on electrochemistry without queuing for one benchtop instrument.',
+      'Try new electrode chemistries at the bench or in the field.',
+      'Export the raw data and analyse it your way.',
     ],
     forWho: 'Universities · sensor R&D teams · electrochemistry labs · educators',
     coating: '#b892ff',
@@ -135,17 +135,17 @@ export const CATALOGUE: SpeItem[] = [
     slug: 'industrial-process-qc',
     code: 'IX-01',
     title: 'Industrial & Process QC',
-    tagline: 'Move electrochemical QC from the lab bench to the process line.',
-    analytes: 'Effluent metals · plating baths · process water',
+    tagline: 'Industrial applications: talk to us.',
+    analytes: 'By application',
     techniques: 'Stripping Voltammetry · CV',
     description:
-      'Application-specific screen-printed electrodes for effluent compliance, plating-bath monitoring and process-water quality control. Put decision-grade electrochemical screening next to the line so operators can act on results in minutes and keep discharge within compliance.',
+      'No industrial test is defined yet. If you have a process-water or effluent question that electrochemistry could answer, tell us and we will look at it with you.',
     whyBuy: [
-      'Screen effluent and process water at the source to stay ahead of compliance limits.',
-      'Reduce downtime and rework by catching drift before it becomes a failed batch.',
-      'One portable device covers many lines — just change the sensor per task.',
+      'Start from your own measurement question.',
+      'One reader, a strip for each task.',
+      'Screening only: compliance decisions stay with an accredited laboratory.',
     ],
-    forWho: 'Manufacturing QC · electroplating · effluent treatment · pharma & beverage',
+    forWho: 'Manufacturing QC · electroplating · effluent treatment',
     coating: '#ff5c6c',
     accent: '255,92,108',
   },
