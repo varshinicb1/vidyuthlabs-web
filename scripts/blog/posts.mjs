@@ -94,8 +94,8 @@ export const POSTS = [
 <p>AnalyteX is the handheld potentiostat we are building at VidyuthLabs. It runs CV, DPV and EIS, pairs with a NanoX sensor strip for each test, and shows results in a mobile app. One device is designed to cover many applications: you change the sensor, not the instrument. AnalyteX is in development, and its tests are not yet lab-validated.</p>
 
 <div class="card">
-  <p><strong>AnalyteX is open for pre-order.</strong> Tell us your application and we will recommend the right sensor.</p>
-  <p><a class="cta" href="/#preorder">Pre-order AnalyteX</a></p>
+  <p><strong>AnalyteX is in development.</strong> Tell us your application and we will write to you when a kit is ready.</p>
+  <p><a class="cta" href="/#preorder">Register your interest</a></p>
 </div>
 `,
   },
@@ -157,8 +157,8 @@ export const POSTS = [
 <p>We are developing an on-site screen for lead and cadmium in drinking water on our AnalyteX handheld potentiostat, read against the BIS IS 10500 limits. Mercury and arsenic are research tracks. The method is not yet lab-validated. We are developing these applications in collaboration with <a href="/blog/vidyuthlabs-bits-pilani-hyderabad-collaboration/">BITS Pilani, Hyderabad Campus</a>.</p>
 
 <div class="card">
-  <p><strong>Need to test water for heavy metals?</strong> Tell us which metals and what kind of water, and we will tell you which sensor fits.</p>
-  <p><a class="cta" href="/#preorder">Pre-order sensor kits</a></p>
+  <p><strong>Need to test water for heavy metals?</strong> Tell us which metals and what kind of water.</p>
+  <p><a class="cta" href="/#preorder">Register your interest</a></p>
 </div>
 `,
   },

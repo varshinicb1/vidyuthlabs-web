@@ -47,7 +47,7 @@ export function UsecasesPage({ onBack, onPreorder }: { onBack: () => void; onPre
             <p className="text-lg text-gray-400 max-w-2xl font-medium">
               Every test has its own sensor strip, so one AnalyteX can run many tests. All of them are in
               development: the methods are built on published lab work and simulated, not yet
-              lab-validated. Drag any sensor to inspect it, then reserve your kit.
+              lab-validated. Drag any sensor to inspect it.
             </p>
           </div>
           <div className="shrink-0">
@@ -55,7 +55,7 @@ export function UsecasesPage({ onBack, onPreorder }: { onBack: () => void; onPre
               onClick={onPreorder}
               className="bg-gold-400 hover:bg-gold-300 text-black font-black uppercase tracking-widest px-8 py-4 rounded-full transition-all hover:scale-105 cursor-pointer shadow-[0_0_25px_rgba(212,162,76,0.35)]"
             >
-              Pre-order a kit
+              Register interest
             </button>
             <p className="text-[10px] text-gray-500 font-bold uppercase tracking-widest mt-3 text-center">
               AnalyteX device — coming soon
@@ -119,7 +119,7 @@ export function UsecasesPage({ onBack, onPreorder }: { onBack: () => void; onPre
                     onClick={onPreorder}
                     className="shrink-0 inline-flex items-center justify-center gap-2 bg-white text-black hover:bg-gold-400 font-black uppercase tracking-widest text-sm px-6 py-3 rounded-full transition-all cursor-pointer"
                   >
-                    Pre-order <ArrowRight className="w-4 h-4" />
+                    Register interest <ArrowRight className="w-4 h-4" />
                   </button>
                 </div>
               </div>
@@ -130,15 +130,15 @@ export function UsecasesPage({ onBack, onPreorder }: { onBack: () => void; onPre
         {/* Footer CTA */}
         <div className="mt-16 text-center">
           <div className="bg-gold-400 p-10 md:p-14 rounded-[3rem] text-black">
-            <h2 className="text-3xl md:text-5xl font-black uppercase tracking-tighter mb-3 italic">Reserve your kit today.</h2>
+            <h2 className="text-3xl md:text-5xl font-black uppercase tracking-tighter mb-3 italic">Be first to know.</h2>
             <p className="text-base md:text-lg font-bold mb-8 opacity-80">
-              Sensor kits are open for pre-order worldwide. The AnalyteX device is coming soon.
+              AnalyteX and its sensor kits are in development. Register your interest and we will write when they are ready.
             </p>
             <button
               onClick={onPreorder}
               className="bg-black text-white px-12 py-4 rounded-full font-black uppercase tracking-widest hover:scale-105 transition-transform cursor-pointer"
             >
-              Pre-order now
+              Register interest
             </button>
           </div>
         </div>
