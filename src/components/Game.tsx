@@ -53,7 +53,7 @@ function MobilePhone({ progress }: { progress: number }) {
           <planeGeometry args={[1.8, 1.2]} />
           <meshBasicMaterial color="#1a1a1a" />
         </mesh>
-        <Text position={[-0.8, 1.2, 0.01]} fontSize={0.10} color="gray" anchorX="left">LATEST SCAN</Text>
+        <Text position={[-0.8, 1.2, 0.01]} fontSize={0.10} color="gray" anchorX="left">EXAMPLE SCAN</Text>
         <Text position={[-0.8, 0.95, 0.01]} fontSize={0.16} color="#fff" anchorX="left">Lead (Pb)</Text>
         <Text position={[-0.8, 0.70, 0.01]} fontSize={0.20} color="#ff3366" anchorX="left">12 ppb</Text>
 
@@ -65,14 +65,14 @@ function MobilePhone({ progress }: { progress: number }) {
           <meshBasicMaterial color="#1a1a1a" />
         </mesh>
         <Text position={[-0.8, -0.2, 0.01]} fontSize={0.1} color="gray" anchorX="left">SAMPLE STATUS</Text>
-        <Text position={[-0.8, -0.5, 0.01]} fontSize={0.12} color="#ff3366" anchorX="left">UNSAFE - EXCEEDS LIMIT</Text>
+        <Text position={[-0.8, -0.5, 0.01]} fontSize={0.12} color="#ff3366" anchorX="left">ABOVE LIMIT · EXAMPLE</Text>
 
         <mesh position={[0, -1.4, 0]}>
           <planeGeometry args={[1.8, 0.8]} />
           <meshBasicMaterial color="#1a1a1a" />
         </mesh>
         <Text position={[-0.8, -1.2, 0.01]} fontSize={0.1} color="gray" anchorX="left">RECOMMENDATION</Text>
-        <Text position={[-0.8, -1.5, 0.01]} fontSize={0.12} color="#fff" anchorX="left">Treat source · retest sample</Text>
+        <Text position={[-0.8, -1.5, 0.01]} fontSize={0.12} color="#fff" anchorX="left">Confirm with a laboratory</Text>
       </group>
       </Float>
     </group>

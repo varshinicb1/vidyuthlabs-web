@@ -20,16 +20,16 @@ import certificateThumb from './assets/dpiit-certificate-thumb.webp';
 const Game = lazy(() => import('./components/Game').then((m) => ({ default: m.Game })));
 
 const SECTIONS: { id: Section; title: string; subtitle: string; content: string }[] = [
-  { id: 'hero', title: 'AnalyteX', subtitle: 'The Lab In Your Hand.', content: 'A portable potentiostat for lab-grade electrochemistry, anywhere. One device, an interchangeable sensor for every test.' },
-  { id: 'sensor', title: 'NanoX Sensor', subtitle: 'Precision Engineering.', content: 'A gold ENIG screen-printed electrode with CE, WE, and RE contacts — coated with different nanomaterials for each application.' },
-  { id: 'insertion', title: 'Seamless Integration', subtitle: 'Plug and Play.', content: 'Click the NanoX sensor into the AnalyteX device to begin. No wiring, no setup.' },
-  { id: 'sample', title: 'Single Drop', subtitle: 'One Drop Is Enough.', content: 'A single drop of water, soil extract or food sample unlocks it all: Cyclic Voltammetry (CV), Impedance (EIS), and ultra-trace DPV.' },
-  { id: 'analysis', title: 'Live Scanning', subtitle: 'Real-time CV & EIS.', content: 'Precise, lab-grade measurements generated instantly in the app, or on the optional 2.8-inch touchscreen.' },
-  { id: 'mobile', title: 'Mobile Sync', subtitle: 'AI Insights.', content: 'Every scan streams to the VidyuthLabs app over Bluetooth, where analytics and AI turn raw signals into clear answers.' },
-  { id: 'results', title: 'Instant Results', subtitle: 'Contaminant Detected.', content: 'Example reading: Lead (Pb) 12 ppb — above the 10 ppb drinking-water limit (BIS IS 10500 / WHO). Trace-level detection, right in the field.' },
-  { id: 'applications', title: 'Applications', subtitle: 'One Device, Every Field.', content: 'Heavy metals in water and food, formalin in seafood, soil and agriculture, research and industry — just change the sensor.' },
-  { id: 'why-us', title: 'Why Us', subtitle: 'The Accessible Standard.', content: 'Benchtop instruments are heavy, lab-bound and out of reach. AnalyteX is pocket-sized, field-ready, and the most accessible way to run electrochemistry.' },
-  { id: 'target-market', title: 'Target Market', subtitle: 'Who We Serve.', content: 'Water utilities, food and seafood exporters, agriculture, environmental agencies, industry, universities and research labs — worldwide.' },
+  { id: 'hero', title: 'AnalyteX', subtitle: 'The Lab In Your Hand.', content: 'A pocket lab for water, soil, food and fish, with blood tests for research. One reader, a strip for every test. In development.' },
+  { id: 'sensor', title: 'NanoX Sensor', subtitle: 'One Strip, One Question.', content: 'Every test has its own disposable sensor strip.' },
+  { id: 'insertion', title: 'Seamless Integration', subtitle: 'Plug and Play.', content: 'Click the NanoX strip into AnalyteX to begin. No wiring.' },
+  { id: 'sample', title: 'Sample', subtitle: 'A Small Sample.', content: 'A few millilitres, prepared in the kit tube. The app guides every step.' },
+  { id: 'analysis', title: 'Live Scanning', subtitle: 'Watch It Run.', content: 'Follow each scan in the app as it runs.' },
+  { id: 'mobile', title: 'Mobile Sync', subtitle: 'Clear Results.', content: 'The app analyses every scan and shows the result with its uncertainty.' },
+  { id: 'results', title: 'Results', subtitle: 'Screened Against The Limit.', content: 'Illustration, not a measurement: lead at 12 ppb, above the 10 ppb drinking-water limit (BIS IS 10500 / WHO). AnalyteX is designed to screen; a laboratory confirms.' },
+  { id: 'applications', title: 'Applications', subtitle: 'One Reader, Many Tests.', content: 'Water, soil, food and fish, each with its own strip. Blood tests are for research use only. All in development.' },
+  { id: 'why-us', title: 'Why Us', subtitle: 'Built For The Field.', content: 'Benchtop instruments stay in the lab. AnalyteX builds published lab methods into a pocket reader, with lab validation to come.' },
+  { id: 'target-market', title: 'Target Market', subtitle: 'Who It Is For.', content: 'Water utilities, food and seafood businesses, farms, environmental agencies, universities and research labs.' },
   { id: 'vision', title: 'The Team', subtitle: 'Leadership & Advisory', content: 'The people driving VidyuthLabs forward.' }
 ];
 
@@ -138,7 +138,7 @@ function WaitlistModal({ isOpen, onClose }: { isOpen: boolean, onClose: () => vo
       const finalUrl = `${GOOGLE_SCRIPT_URL}?name=${encodeURIComponent(name)}&email=${encodeURIComponent(email)}&phone=${encodeURIComponent(phone)}&message=${encodeURIComponent(message)}`;
       await fetch(finalUrl, { method: 'GET', mode: 'no-cors' });
       setStatus('success');
-      setStatusMessage('Pre-order received. We will email you to confirm your kit.');
+      setStatusMessage('Interest registered. We will write to you when a kit is ready.');
       setTimeout(() => { onClose(); setStatus('idle'); setName(''); setEmail(''); setPhone(''); setMessage(''); }, 3000);
     } catch (err) {
       setStatus('error');
@@ -157,9 +157,9 @@ function WaitlistModal({ isOpen, onClose }: { isOpen: boolean, onClose: () => vo
         aria-modal="true"
         aria-labelledby={titleId}
       >
-        <h2 id={titleId} className="text-3xl font-black text-white mb-2 uppercase tracking-tighter italic">Reserve Your Kit</h2>
+        <h2 id={titleId} className="text-3xl font-black text-white mb-2 uppercase tracking-tighter italic">Register Your Interest</h2>
         <p className="text-gray-400 mb-8 text-sm leading-relaxed border-l-2 border-gold-400 pl-4 font-medium uppercase tracking-widest">
-          Pre-order sensor kits now · AnalyteX device coming soon. No payment today — we confirm by email.
+          AnalyteX and its sensor kits are in development. No payment. We will write to you when a kit is ready.
         </p>
 
         {status === 'success' ? (
@@ -167,7 +167,7 @@ function WaitlistModal({ isOpen, onClose }: { isOpen: boolean, onClose: () => vo
             <div className="w-16 h-16 bg-gold-400/20 rounded-full flex items-center justify-center mx-auto mb-4 border border-gold-400/50">
                <span className="text-gold-400 text-2xl font-black">✓</span>
             </div>
-            <h3 className="text-white font-bold text-xl mb-2">Access Granted</h3>
+            <h3 className="text-white font-bold text-xl mb-2">Thank You</h3>
             <p className="text-gray-400 text-sm italic">{statusMessage}</p>
           </div>
         ) : (
@@ -217,10 +217,10 @@ function WaitlistModal({ isOpen, onClose }: { isOpen: boolean, onClose: () => vo
               disabled={status === 'loading'}
               className="bg-gold-400 hover:bg-gold-300 text-black font-bold py-3 rounded-xl transition-colors mt-2 disabled:opacity-50"
             >
-              {status === 'loading' ? 'Reserving...' : 'Reserve My Kit'}
+              {status === 'loading' ? 'Sending...' : 'Register Interest'}
             </button>
             <p className="text-gray-500 text-xs leading-relaxed">
-              We use these details only to process your pre-order and contact you about it. See our{' '}
+              We use these details only to record your interest and contact you about it. See our{' '}
               <a href="/privacy/" target="_blank" className="text-gray-300 underline underline-offset-2 hover:text-gold-400">Privacy Policy</a>.
             </p>
             <button 
@@ -281,7 +281,7 @@ function SectionContent({ section, onWaitlistClick }: SectionContentProps) {
         {section.id === 'hero' && (
            <div className="mt-8 flex justify-center lg:justify-start">
              <button onClick={onWaitlistClick} className="pointer-events-auto bg-gold-400 hover:bg-gold-300 text-black font-black text-sm md:text-lg py-3 md:py-4 px-8 md:px-12 rounded-full transition-all shadow-[0_0_20px_rgba(212,162,76,0.4)] hover:shadow-[0_0_30px_rgba(212,162,76,0.6)] uppercase tracking-widest hover:scale-105 active:scale-95">
-               Pre-order Now
+               Register Interest
              </button>
            </div>
         )}
@@ -297,7 +297,7 @@ function SectionContent({ section, onWaitlistClick }: SectionContentProps) {
         {section.id === 'applications' && (
           <div className="mt-8 flex justify-center lg:justify-start">
             <button onClick={onWaitlistClick} className="pointer-events-auto bg-gold-400 hover:bg-gold-300 text-black font-black text-sm md:text-lg py-3 md:py-4 px-8 md:px-12 rounded-full transition-all shadow-[0_0_20px_rgba(212,162,76,0.4)] hover:shadow-[0_0_30px_rgba(212,162,76,0.6)] uppercase tracking-widest hover:scale-105 active:scale-95">
-              Pre-order Sensors
+              Register Interest
             </button>
           </div>
         )}
@@ -398,7 +398,7 @@ export default function App() {
                 <div className="text-2xl md:text-5xl font-black tracking-tighter uppercase text-white italic">VidyuthLabs</div>
               </div>
               <div className="flex flex-wrap items-center gap-x-2 gap-y-1 md:gap-4 mt-2">
-                <div className="text-[10px] text-gold-400 font-bold tracking-[0.2em] md:tracking-[0.4em] uppercase whitespace-nowrap">Always on, always aware.</div>
+                <div className="text-[10px] text-gold-400 font-bold tracking-[0.2em] md:tracking-[0.4em] uppercase whitespace-nowrap">We build what science makes possible.</div>
                 <div className="w-1 h-1 rounded-full bg-gold-400 animate-pulse shrink-0" />
                 <div className="text-[10px] font-mono text-gray-400 uppercase tracking-widest whitespace-nowrap">
                   <Clock />
@@ -426,7 +426,7 @@ export default function App() {
         <motion.div className="min-h-[60vh] flex flex-col items-start justify-center p-8 md:p-16 border-t border-white/5" initial={{ opacity: 0 }} whileInView={{ opacity: 1 }}>
            <h2 className="text-4xl md:text-8xl font-black text-white uppercase tracking-tighter leading-none mb-10 italic">Explore The <br/> Sensor Catalogue.</h2>
            <button onClick={() => setShowUsecases(true)} className="group flex items-center gap-4 bg-white text-black px-10 py-5 rounded-full font-black uppercase tracking-[0.2em] hover:bg-gold-400 transition-all cursor-pointer">
-              Browse Sensors &amp; Pre-order
+              Browse The Sensors
               <div className="w-8 h-8 rounded-full bg-black/10 flex items-center justify-center group-hover:translate-x-2 transition-transform">➔</div>
            </button>
         </motion.div>
@@ -468,8 +468,8 @@ export default function App() {
           <p className="text-[10px] md:text-xs uppercase tracking-[0.4em] text-gold-400 font-black mb-4">Research Collaboration</p>
           <h2 id="collaboration-heading" className="text-4xl md:text-6xl font-black text-white uppercase tracking-tighter leading-none italic mb-6">BITS Pilani, Hyderabad Campus.</h2>
           <p className="text-gray-300 text-base md:text-lg leading-relaxed max-w-2xl mb-8">
-            VidyuthLabs is collaborating with BITS Pilani, Hyderabad Campus on portable potentiostat applications, starting with
-            heavy-metal sensors for water, food and soil and other contamination-detection sensors.
+            VidyuthLabs is collaborating with BITS Pilani, Hyderabad Campus to develop portable electrochemical tests, starting with
+            heavy metals in water, food and soil.
           </p>
           <figure className="w-full max-w-2xl">
             <img
