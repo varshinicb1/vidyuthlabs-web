@@ -8,9 +8,15 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { POSTS } from './posts.mjs';
 
-const SITE = 'https://vidyuthlabs.co.in';
+const SITE = 'https://vidyuthlabs.com';
 const ORG_ID = `${SITE}/#org`;
 const DEFAULT_IMAGE = '/og-image.png';
+const AUTHOR = {
+  '@type': 'Person',
+  name: 'Varshini CB',
+  jobTitle: 'Founder & CEO, VidyuthLabs',
+  sameAs: 'https://www.linkedin.com/in/varshini-cb-821176360/',
+};
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
 const PUBLIC = join(ROOT, 'public');
 const BLOG = join(PUBLIC, 'blog');
@@ -32,7 +38,8 @@ function page({ title, description, path, image, imageAlt, ogType, keywords, jso
   <meta name="theme-color" content="#07090b" />
   <title>${esc(title)}</title>
   <meta name="description" content="${esc(description)}" />
-${keywords ? `  <meta name="keywords" content="${esc(keywords)}" />\n` : ''}  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <meta name="author" content="${esc(AUTHOR.name)}" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
   <link rel="canonical" href="${url}" />
   <link rel="alternate" type="application/rss+xml" title="VidyuthLabs Blog" href="/blog/feed.xml" />
   <link rel="icon" type="image/png" sizes="64x64" href="/favicon.png" />
@@ -54,7 +61,7 @@ ${keywords ? `  <meta name="keywords" content="${esc(keywords)}" />\n` : ''}  <m
 </head>
 <body>
   <header>
-    <a class="brand" href="/"><img src="/logo.png" alt="" width="36" height="36" />VidyuthLabs</a>
+    <a class="brand" href="/"><img src="/logo.png" alt="VidyuthLabs logo" width="36" height="36" />VidyuthLabs</a>
     <nav aria-label="Site">
       <a href="/">Home</a>
       <a href="/blog/"${current === 'blog' ? ' aria-current="page"' : ''}>Blog</a>
@@ -87,7 +94,7 @@ function postPage(post) {
     <article>
       <p class="eyebrow">${esc(post.tag)}</p>
       <h1>${esc(post.title)}</h1>
-      <p class="meta">VidyuthLabs · <time datetime="${post.date}">${humanDate(post.date)}</time></p>
+      <p class="meta">By <a href="${AUTHOR.sameAs}" rel="author">${esc(AUTHOR.name)}</a>, Founder &amp; CEO · <time datetime="${post.date}">${humanDate(post.date)}</time></p>
 ${post.body}
     </article>
     <nav class="related" aria-label="More from the blog">
@@ -111,7 +118,7 @@ ${related.map((p) => `        <li><a href="/blog/${p.slug}/">${esc(p.title)}</a>
         keywords: post.keywords,
         inLanguage: 'en-IN',
         mainEntityOfPage: `${SITE}${path}`,
-        author: { '@id': ORG_ID },
+        author: AUTHOR,
         publisher: { '@type': 'Organization', '@id': ORG_ID, name: 'VidyuthLabs', logo: { '@type': 'ImageObject', url: `${SITE}/logo.png` } },
         isPartOf: { '@id': `${SITE}/blog/#blog` },
       },
@@ -141,7 +148,7 @@ function indexPage() {
 ${POSTS.map(
   (p) => `      <li>
         <a class="post-card" href="/blog/${p.slug}/">
-${p.image ? `          <img src="${p.image}" alt="" width="1200" height="630" loading="lazy" decoding="async" />\n` : ''}          <span class="tag">${esc(p.tag)}</span>
+${p.image ? `          <img src="${p.image}" alt="${esc(p.imageAlt || p.title)}" width="1200" height="630" loading="lazy" decoding="async" />\n` : ''}          <span class="tag">${esc(p.tag)}</span>
           <h2>${esc(p.title)}</h2>
           <p>${esc(p.description)}</p>
         </a>
