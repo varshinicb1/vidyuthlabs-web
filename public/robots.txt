@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://vidyuthlabs.co.in/sitemap.xml
+Sitemap: https://vidyuthlabs.com/sitemap.xml
