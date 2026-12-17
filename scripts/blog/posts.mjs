@@ -4,6 +4,195 @@
  */
 export const POSTS = [
   {
+    slug: 'check-milk-adulteration-at-home',
+    title: 'How to check milk adulteration at home: FSSAI tests and their limits',
+    description:
+      'Simple FSSAI home tests for water, detergent and starch in milk, what India’s national milk survey found, and what home tests cannot detect.',
+    tag: 'Food',
+    date: '2026-12-17',
+    keywords: 'how to check milk adulteration at home, milk adulteration test, FSSAI milk test, detergent in milk test, starch in milk test, is my milk safe',
+    body: `
+<p class="lede">Most of us buy milk every day without a second thought. Then a news story about watered-down or “synthetic” milk goes around, and the question comes up at the dinner table: is the milk in our fridge actually safe? You can check a few things at home in five minutes, but the biggest risks in Indian milk are the ones you can’t see or taste. This guide covers both.</p>
+
+<h2>What India’s national milk survey found</h2>
+<p>In 2018 the Food Safety and Standards Authority of India (FSSAI) ran the National Milk Safety and Quality Survey. It tested 6,432 samples from 1,103 towns and cities.</p>
+<ul>
+  <li><strong>Deliberate adulteration was rare.</strong> Only 12 samples (0.18%) had added substances: hydrogen peroxide in 6, detergent in 3, urea in 2 and a neutraliser in 1.</li>
+  <li><strong>Contamination was the bigger problem.</strong> Aflatoxin M1, a toxin that reaches milk when cattle eat mouldy feed, was above the limit in 368 samples (5.7%). Antibiotic residues were above the limit in 77 samples (1.2%).</li>
+  <li><strong>Quality fell short far more often.</strong> 41.1% of samples failed quality standards, mostly on fat and solids-not-fat, which is what happens when milk is diluted or poorly handled.</li>
+  <li><strong>Overall, 7.1% of samples were unsafe</strong> and about 93% were safe to drink.</li>
+</ul>
+<p>So the most common problem is milk that is thinner than it should be, and the most serious one is contamination that no kitchen test can pick up.</p>
+
+<h2>Three FSSAI tests you can do in your kitchen</h2>
+<p>These come from FSSAI’s DART booklet (Detect Adulteration with Rapid Test). You need a few spoons of milk and things you already have at home.</p>
+<ol>
+  <li><strong>Water in milk (the slope test).</strong> Put a drop of milk on a clean, polished surface that slopes slightly, like a steel plate held at an angle. Pure milk flows slowly and leaves a white trail. Milk with added water runs down fast and leaves almost no mark.</li>
+  <li><strong>Detergent in milk (the shake test).</strong> Mix 5 to 10 ml of milk with the same amount of water in a bottle and shake hard. Milk with detergent forms a thick, lasting lather. Pure milk gives only a thin layer of foam.</li>
+  <li><strong>Starch in milk, paneer or khoya (the iodine test).</strong> Boil 2 to 3 ml of the sample with 5 ml of water and let it cool. Add 2 to 3 drops of iodine tincture from a pharmacy. If it turns blue, starch has been added.</li>
+</ol>
+
+<h2>What home tests cannot detect</h2>
+<p>Home tests only catch crude adulteration. They cannot tell you about:</p>
+<ul>
+  <li><strong>Aflatoxin M1</strong>, the most common safety failure in the national survey</li>
+  <li><strong>Antibiotic residues</strong> from treated animals</li>
+  <li><strong>Hydrogen peroxide or urea</strong> at the low levels used to fool buyers</li>
+  <li><strong>Pesticide residues or heavy metals</strong> (see <a href="/blog/heavy-metals-in-food-and-soil/">heavy metals in food and soil</a>)</li>
+</ul>
+<p>These need laboratory testing, or a properly validated field test. A milk sample that passes all three kitchen tests can still fail on these.</p>
+
+<h2>When to get milk tested properly</h2>
+<ul>
+  <li>Your family drinks milk from one local supplier every day, especially for small children</li>
+  <li>You run a dairy, a milk collection centre, a sweet shop or a café and buy in bulk</li>
+  <li>Milk smells, tastes or curdles differently from usual</li>
+  <li>A home test shows something odd</li>
+</ul>
+<p>FSSAI-notified food testing laboratories can test milk for these contaminants. Food safety problems are rarely limited to one product: our guide to <a href="/blog/formalin-in-fish-detection/">formalin in fish</a> covers another common one.</p>
+
+<h2>Where VidyuthLabs fits in</h2>
+<p>At VidyuthLabs we are building AnalyteX, a pocket reader for contamination tests on water, soil, food and fish, so that families and businesses don’t have to choose between guessing and waiting days for a lab report. It is still in development. Until then, use the kitchen tests above for a quick check, and a certified lab for anything that matters.</p>
+
+<div class="card">
+  <p><strong>Want to hear when AnalyteX is ready?</strong></p>
+  <p><a class="cta" href="/#preorder">Join the pre-order list</a></p>
+</div>
+
+<h2>Sources</h2>
+<ul>
+  <li><a href="https://mail.fssai.gov.in/upload/press_release/2019/10/5da973ffaefcfPress_Release_Milk_Survey_Report_18_10_2019.pdf" rel="noopener">FSSAI press release on the National Milk Safety and Quality Survey, 18 Oct 2019</a></li>
+  <li><a href="https://www.downtoearth.org.in/health/how-to-check-if-your-milk-is-adulterated-57584" rel="noopener">Down To Earth: How to check if your milk is adulterated (tests from FSSAI’s DART booklet)</a></li>
+</ul>
+`,
+  },
+  {
+    slug: 'nitrate-in-borewell-water-india',
+    title: 'Nitrate in borewell water: is yours safe to drink?',
+    description:
+      '1 in 5 groundwater samples in India is above the nitrate limit. What it means for your borewell, who is most at risk, and how to get your water tested.',
+    tag: 'Water',
+    date: '2026-12-17',
+    keywords: 'borewell water testing, nitrate in groundwater India, is borewell water safe to drink, nitrate limit drinking water, groundwater contamination Karnataka',
+    body: `
+<p class="lede">If your home, farm or apartment runs on a borewell, the water may look clear and taste fine and still carry something you can’t see. India’s Central Ground Water Board (CGWB) says one in five groundwater samples it tested had too much nitrate.</p>
+
+<h2>What the 2024 groundwater report found</h2>
+<p>For its Annual Groundwater Quality Report 2024, the CGWB checked groundwater at 15,259 monitoring locations across India in May 2023.</p>
+<ul>
+  <li><strong>20% of samples were above the nitrate limit</strong> of 45 mg per litre.</li>
+  <li><strong>High nitrate showed up in 440 districts.</strong></li>
+  <li><strong>Rajasthan, Karnataka and Tamil Nadu were the worst</strong>, with over 40% of samples above the limit in each. Maharashtra followed at 35.74%.</li>
+  <li><strong>Other problems:</strong> 9.04% of samples were above the safe limit for fluoride, and 3.55% showed arsenic.</li>
+</ul>
+<p>For anyone in Bengaluru, Tumakuru, Mysuru or rural Karnataka who depends on a borewell, the Karnataka figure matters.</p>
+
+<h2>Why nitrate matters</h2>
+<p>The Bureau of Indian Standards sets the drinking water limit at 45 mg per litre, and the WHO guideline is 50 mg per litre. The best-known risk is to babies: high nitrate can cause methaemoglobinaemia, or blue baby syndrome, where an infant’s blood carries less oxygen. The WHO says bottle-fed infants are at greater risk, because they drink a lot of water for their body weight, so formula made with high-nitrate water is a particular concern.</p>
+<p>Boiling does not help. The WHO warns that long boiling concentrates nitrate as water evaporates.</p>
+
+<h2>Where it comes from</h2>
+<ul>
+  <li><strong>Fertiliser</strong> washed down into the soil by heavy irrigation</li>
+  <li><strong>Animal waste</strong> from poorly managed cattle sheds and poultry farms</li>
+  <li><strong>Sewage</strong> from leaking septic tanks and open drains, a growing issue as towns spread</li>
+</ul>
+<p>A borewell near farmland, a cattle shed or an old septic tank is more likely to be affected.</p>
+
+<h2>How to get your water tested</h2>
+<ol>
+  <li><strong>Collect a sample</strong> in a clean bottle after running the tap for a minute.</li>
+  <li><strong>Take it to a certified lab.</strong> Use a NABL-accredited water testing lab, or your district’s public health engineering or water supply department lab.</li>
+  <li><strong>Ask for nitrate, fluoride, arsenic and total dissolved solids</strong>, not just a general “potability” test. If you are worried about metals too, see our guide to <a href="/blog/heavy-metal-testing-drinking-water/">testing drinking water for heavy metals</a>.</li>
+  <li><strong>Test again</strong> at least once a year, and after the monsoon, because groundwater quality changes with the seasons.</li>
+</ol>
+<p>If nitrate is high, the usual fixes are a reverse osmosis (RO) or ion exchange system rated for nitrate, or a different water source for drinking and cooking. The WHO lists RO and ion exchange among methods that can remove over 80% of nitrate, while ordinary filtration and chlorination do not remove it.</p>
+
+<h2>Where VidyuthLabs fits in</h2>
+<p>Today most families test their water once, if at all, because a lab visit takes time. At VidyuthLabs we are building AnalyteX, a portable tester designed to make regular water checks quicker and closer to home. It is still in development. Contamination in groundwater often ends up in crops too, which our post on <a href="/blog/heavy-metals-in-food-and-soil/">heavy metals in food and soil</a> covers.</p>
+
+<div class="card">
+  <p><strong>Want to hear when AnalyteX is ready?</strong></p>
+  <p><a class="cta" href="/#preorder">Join the pre-order list</a></p>
+</div>
+
+<h2>Common questions</h2>
+<p><strong>Can I see or taste nitrate in water?</strong> No. Water with high nitrate looks and tastes normal.</p>
+<p><strong>Does an RO purifier remove nitrate?</strong> Many RO systems reduce it, but check that the model is rated for nitrate and maintain the membrane.</p>
+<p><strong>How often should I test borewell water?</strong> At least once a year, and again after the monsoon or if anything changes near the borewell.</p>
+
+<h2>Sources</h2>
+<ul>
+  <li><a href="https://theprint.in/india/high-nitrate-levels-in-groundwater-threaten-public-health-in-440-districts-report/2427683" rel="noopener">ThePrint: High nitrate levels in groundwater threaten public health in 440 districts (CGWB Annual Groundwater Quality Report 2024)</a></li>
+  <li><a href="https://pib.gov.in/PressReleasePage.aspx?PRID=2089040" rel="noopener">PIB, Ministry of Jal Shakti: release on the 2024 groundwater quality report</a></li>
+  <li><a href="https://www.who.int/docs/default-source/wash-documents/wash-chemicals/nitrate-nitrite-chemical-fact-sheet.pdf" rel="noopener">WHO: Nitrate and nitrite chemical fact sheet</a></li>
+</ul>
+`,
+  },
+  {
+    slug: 'soil-testing-for-farmers-india',
+    title: 'Soil testing for farmers in India: what your Soil Health Card tells you',
+    description:
+      'What a Soil Health Card tests, how to get your soil sampled, and the extra checks organic and natural farms should ask for.',
+    tag: 'Soil',
+    date: '2026-12-17',
+    keywords: 'soil testing for farmers, soil health card parameters, how to test soil in India, soil test for organic farming, heavy metals in soil',
+    body: `
+<p class="lede">Every bag of fertiliser is a guess unless you know what your soil already has. A soil test turns that guess into a plan, and for most Indian farmers the starting point is the government’s Soil Health Card.</p>
+
+<h2>What a Soil Health Card tests</h2>
+<p>A Soil Health Card reports 12 things about your field:</p>
+<ul>
+  <li><strong>Major nutrients:</strong> nitrogen (N), phosphorus (P), potassium (K) and sulphur (S)</li>
+  <li><strong>Micronutrients:</strong> zinc (Zn), iron (Fe), copper (Cu), manganese (Mn) and boron (B)</li>
+  <li><strong>Soil condition:</strong> pH, electrical conductivity (EC) and organic carbon (OC)</li>
+</ul>
+<p>Together these tell you which nutrients are short, whether the soil is too acidic, alkaline or salty, and how much organic matter it holds. The card then recommends fertiliser and manure doses for your crop.</p>
+
+<h2>How to get your soil tested under the scheme</h2>
+<ol>
+  <li><strong>Contact your District or Block Agriculture Officer.</strong></li>
+  <li><strong>Check that your village is covered</strong> in the state’s annual action plan for the scheme.</li>
+  <li><strong>A field agent visits your farm</strong>, records your land details, geo-tags the plot on a mobile app and collects the soil sample.</li>
+  <li><strong>The sample goes to a soil testing lab</strong>, and the results come back as your Soil Health Card.</li>
+</ol>
+<p>If your village is not covered this year, a Krishi Vigyan Kendra (KVK), an agricultural university lab or a private accredited lab can test soil for a fee.</p>
+
+<h2>Taking a good sample yourself</h2>
+<p>A test is only as good as the sample. If you collect it yourself:</p>
+<ul>
+  <li>Take soil from 8 to 10 spots across the field in a zig-zag, avoiding bunds, trees, compost pits and fresh fertiliser</li>
+  <li>Dig to plough depth, about 15 cm, and take a thin slice from the side of the hole</li>
+  <li>Mix all the soil in a clean bucket and keep about half a kilo</li>
+  <li>Dry it in shade, put it in a clean cloth or plastic bag, and label it with your name, plot and crop</li>
+  <li>Sample before sowing or after harvest, not right after applying fertiliser</li>
+</ul>
+
+<h2>What organic and natural farms should test as well</h2>
+<p>The Soil Health Card was built for nutrient management. It does not test for contaminants. If you farm organically, sell to organic buyers, or are converting a field that was farmed chemically, also ask a lab about:</p>
+<ul>
+  <li><strong>Pesticide residues</strong> left from earlier years</li>
+  <li><strong>Heavy metals</strong> such as lead, cadmium and arsenic, which can come from some fertilisers, sewage water and industrial areas (more in <a href="/blog/heavy-metals-in-food-and-soil/">heavy metals in food and soil</a>)</li>
+  <li><strong>Irrigation water quality</strong>, since contaminated borewell or canal water carries problems into the soil (see <a href="/blog/nitrate-in-borewell-water-india/">nitrate in borewell water</a>)</li>
+  <li><strong>The quality of your bio-fertilisers and inputs</strong>, so you know they contain what the label says</li>
+</ul>
+<p>Test results on paper also give you something to show an organic buyer or certifier who asks how clean your produce is.</p>
+
+<h2>Where VidyuthLabs fits in</h2>
+<p>One test a year from a distant lab is not enough to manage a farm, or to give an organic buyer confidence. At VidyuthLabs we are building AnalyteX, a portable tester designed so that farmer groups, FPOs and bio-fertiliser companies can run contamination checks in the field. It is still in development.</p>
+
+<div class="card">
+  <p><strong>Want to hear when AnalyteX is ready?</strong></p>
+  <p><a class="cta" href="/#preorder">Join the pre-order list</a></p>
+</div>
+
+<h2>Sources</h2>
+<ul>
+  <li><a href="https://myscheme.gov.in/schemes/rkvyshfshc" rel="noopener">myScheme (Government of India): Soil Health Card scheme, parameters tested and how to apply</a></li>
+</ul>
+`,
+  },
+  {
     slug: 'vidyuthlabs-bits-pilani-hyderabad-collaboration',
     title: 'VidyuthLabs and BITS Pilani, Hyderabad Campus collaborate on portable electrochemical sensing',
     description:
