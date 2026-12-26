@@ -81,7 +81,7 @@ export function UsecasesPage({ onBack, onPreorder }: { onBack: () => void; onPre
               >
                 <ErrorBoundary>
                   <Suspense fallback={<div className="h-full w-full" />}>
-                    <SpeViewer coating={item.coating} code={item.code} />
+                    <SpeViewer coating={item.coating} />
                   </Suspense>
                 </ErrorBoundary>
                 <span className="absolute left-4 top-4 rounded-full border border-white/10 bg-black/50 px-3 py-1 text-[11px] font-black tracking-widest text-white">

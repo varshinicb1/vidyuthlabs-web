@@ -25,6 +25,20 @@
   }
 }
 
+@layer components {
+  /* Warm pool of light behind the 3D stage; the stage is the left half from lg up, the top half below. */
+  .story-glow {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse 75% 38% at 50% 27%, rgb(74 60 42 / 0.55), rgb(28 24 20 / 0.4) 45%, transparent 75%);
+  }
+  @media (min-width: 64rem) {
+    .story-glow {
+      background: radial-gradient(ellipse 42% 62% at 26% 48%, rgb(74 60 42 / 0.55), rgb(28 24 20 / 0.4) 45%, transparent 75%);
+    }
+  }
+}
+
 @layer utilities {
   .glass-card-light {
     @apply bg-white/70 backdrop-blur-md border border-white/20 shadow-[0_8px_30px_rgb(0,0,0,0.04)];

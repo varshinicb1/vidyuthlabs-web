@@ -3,13 +3,14 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import React, { lazy, Suspense, useEffect, useId, useRef, useState } from 'react';
-import { motion, useScroll, useSpring, AnimatePresence } from 'motion/react';
-import { useGameStore, Section } from './store';
+import React, { lazy, Suspense, useCallback, useEffect, useId, useState } from 'react';
+import { motion, AnimatePresence } from 'motion/react';
+import { useStoryStore, Section } from './store';
 import { UsecasesPage } from './components/UsecasesPage';
 import { ErrorBoundary } from './components/ErrorBoundary';
 import { COMPANY, DPIIT, GOOGLE_SCRIPT_URL, LINKEDIN, whatsappLink } from './config';
 import { SiteFooter } from './components/SiteFooter';
+import { trackTimeline } from './components/story/timeline';
 import founderImg from './assets/varshini.webp';
 import manjunathaImg from './assets/manjunatha.jpg';
 import rishithejImg from './assets/rishithej.webp';
@@ -17,7 +18,7 @@ import certificateThumb from './assets/dpiit-certificate-thumb.webp';
 
 // The WebGL scene (three.js + drei) is most of the JS bundle; load it after the
 // page copy so the text is readable before the 3D scene has downloaded.
-const Game = lazy(() => import('./components/Game').then((m) => ({ default: m.Game })));
+const Story = lazy(() => import('./components/story/Story'));
 
 const SECTIONS: { id: Section; title: string; subtitle: string; content: string }[] = [
   { id: 'hero', title: 'AnalyteX', subtitle: 'The Lab In Your Hand.', content: 'A pocket lab for water, soil, food and fish, with blood tests for research. One reader, a strip for every test. In development.' },
@@ -253,7 +254,7 @@ function SectionContent({ section, onWaitlistClick }: SectionContentProps) {
         whileInView={{ opacity: 1, scale: 1, y: 0 }}
         viewport={{ once: false, margin: "-10%" }}
         transition={{ duration: 0.8, ease: "easeOut" }}
-        className="max-w-[95vw] sm:max-w-lg md:max-w-xl lg:max-w-3xl lg:mx-0 w-full pointer-events-auto bg-black/60 lg:bg-transparent p-6 md:p-8 lg:p-0 rounded-3xl backdrop-blur-xl lg:backdrop-blur-none border border-white/10 lg:border-transparent shadow-[0_8px_30px_rgb(0,0,0,0.5)] lg:shadow-none mt-[40dvh] md:mt-0"
+        className="max-w-[95vw] sm:max-w-lg md:max-w-xl lg:max-w-3xl lg:mx-0 w-full pointer-events-auto bg-black/85 lg:bg-transparent p-6 md:p-8 lg:p-0 rounded-3xl backdrop-blur-xl lg:backdrop-blur-none border border-white/10 lg:border-transparent shadow-[0_8px_30px_rgb(0,0,0,0.5)] lg:shadow-none mt-[40dvh] lg:mt-0"
       >
         <p className="text-[10px] md:text-xs lg:text-sm uppercase tracking-[0.4em] text-gold-400 mb-2 md:mb-4 font-black drop-shadow-md break-words">
           {section.id === 'vision' ? 'Meet the Team' : section.title}
@@ -333,27 +334,35 @@ function CyberCursor() {
   );
 }
 
+const canDraw3D = (() => {
+  try {
+    return !!document.createElement('canvas').getContext('webgl2');
+  } catch {
+    return false;
+  }
+})();
+
+/** A picture of AnalyteX in the place of the 3D stage, for browsers that cannot draw it. */
+function StoryStill({ onReady }: { onReady: () => void }) {
+  useEffect(onReady, [onReady]);
+  return (
+    <img
+      src="/models/analytex-still.webp"
+      alt=""
+      className="absolute left-1/2 top-[29%] h-[44%] -translate-x-1/2 -translate-y-1/2 object-contain lg:left-[26%] lg:top-1/2 lg:h-[86%]"
+    />
+  );
+}
+
 export default function App() {
-  // Scoped to just the 11 story sections (not the CTA block that follows them),
-  // so progress 0→1 is driven by their real measured height on this display —
-  // not an assumption that content after them doesn't exist.
-  const sectionsRef = useRef<HTMLDivElement>(null);
   const [isWaitlistOpen, setIsWaitlistOpen] = useState(false);
-  const { scrollYProgress } = useScroll({ target: sectionsRef, offset: ['start start', 'end end'] });
   const [showUsecases, setShowUsecases] = useState(false);
+  const [sceneReady, setSceneReady] = useState(false);
+  const showScene = useCallback(() => setSceneReady(true), []);
+  const activeSection = useStoryStore(state => state.activeSection);
+  const setActiveSection = useStoryStore(state => state.setActiveSection);
 
-  const smoothProgress = useSpring(scrollYProgress, { stiffness: 100, damping: 30 });
-  const activeSection = useGameStore(state => state.activeSection);
-  const setActiveSection = useGameStore(state => state.setActiveSection);
-  const setTotalScrollProgress = useGameStore(state => state.setTotalScrollProgress);
-
-  useEffect(() => {
-    return smoothProgress.on('change', (latest) => {
-      setTotalScrollProgress(latest);
-      const sectionIndex = Math.min(Math.floor(latest * SECTIONS.length), SECTIONS.length - 1);
-      setActiveSection(SECTIONS[sectionIndex].id);
-    });
-  }, [smoothProgress, setActiveSection, setTotalScrollProgress]);
+  useEffect(() => trackTimeline(setActiveSection), [setActiveSection]);
 
   // Blog posts link to /#preorder and /#catalogue; open the matching overlay on arrival.
   useEffect(() => {
@@ -363,10 +372,9 @@ export default function App() {
 
   const isAtTop = activeSection === 'hero';
 
-  // Scroll to the section's real position; sections are min-h-[150dvh], so
-  // some (e.g. the team section on mobile) are taller than a fixed multiple.
+  // Centre the section: that is where its 3D shot is held (see components/story/timeline.ts).
   const scrollToSection = (id: Section) => {
-    document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' });
+    document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'center' });
   };
 
   return (
@@ -376,11 +384,16 @@ export default function App() {
       <CyberCursor />
 
       <div className="fixed inset-0 w-full z-0 pointer-events-none" aria-hidden="true">
-        <ErrorBoundary>
-          <Suspense fallback={null}>
-            <Game />
-          </Suspense>
-        </ErrorBoundary>
+        <div className="story-glow" />
+        <div className={`absolute inset-0 transition-opacity duration-1000 ${sceneReady ? 'opacity-100' : 'opacity-0'}`}>
+          <ErrorBoundary fallback={<StoryStill onReady={showScene} />}>
+            <Suspense fallback={null}>
+              {canDraw3D ? <Story onReady={showScene} /> : <StoryStill onReady={showScene} />}
+            </Suspense>
+          </ErrorBoundary>
+        </div>
+        {/* large shots fade out behind the progress bar */}
+        <div className="absolute inset-x-0 bottom-0 hidden h-40 bg-gradient-to-t from-black via-black/70 to-transparent lg:block" />
       </div>
 
       {/* Navigation / Brand - EXPLICIT FADE CONTROL */}
@@ -417,7 +430,7 @@ export default function App() {
       </AnimatePresence>
 
       <main className="relative z-10 lg:w-1/2 lg:ml-[50%]">
-        <div ref={sectionsRef} className="flex flex-col">
+        <div className="flex flex-col">
           {SECTIONS.map((section) => (
             <SectionContent key={section.id} section={section} onWaitlistClick={() => setIsWaitlistOpen(true)} />
           ))}
@@ -517,7 +530,7 @@ export default function App() {
             {(SECTIONS.findIndex(s => s.id === activeSection) + 1).toString().padStart(2, '0')}
           </div>
           <div className="w-24 md:w-48 h-px bg-white/10 relative">
-            <motion.div className="absolute top-0 left-0 h-full bg-gold-500 shadow-[0_0_15px_#d4a24c]" style={{ scaleX: smoothProgress, transformOrigin: 'left' }} />
+            <div className="absolute top-0 left-0 h-full w-full origin-left bg-gold-500 transition-transform duration-700" style={{ transform: `scaleX(${(SECTIONS.findIndex(s => s.id === activeSection) + 1) / SECTIONS.length})` }} />
           </div>
           <div className="text-[10px] font-mono text-gray-600 font-black">{SECTIONS.length.toString().padStart(2, '0')}</div>
         </div>
