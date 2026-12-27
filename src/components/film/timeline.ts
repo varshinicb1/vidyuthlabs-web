@@ -35,3 +35,10 @@ export function panelOpacity(beat: number, position: number): number {
   if (beat === BEAT_COUNT - 1 && position >= beat) return 1;
   return Math.min(Math.max((0.48 - Math.abs(position - beat)) / 0.12, 0), 1);
 }
+
+/** Progress of the scan on the phone screen in frame n (window.draw in scripts/film/screens.mjs). */
+export function scanAt(n: number): number {
+  const t = Math.min(Math.max((n / 40 - 5.5) / 1.35, 0), 1);
+  const eased = Math.min(t / 0.5, 1);
+  return 0.35 * eased * eased * (3 - 2 * eased) + 0.65 * Math.min(t / 0.52, 1);
+}

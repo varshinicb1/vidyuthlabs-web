@@ -25,7 +25,7 @@
   height: var(--stage);
   justify-self: center;
   /* close-ups run past the frame: fade them out instead of cutting them */
-  mask-image: linear-gradient(to right, transparent, #000 7%, #000 93%, transparent),
+  mask-image: linear-gradient(to right, transparent, #000 var(--fade-left, 7%), #000 93%, transparent),
     linear-gradient(to bottom, transparent, #000 7%, #000 93%, transparent);
   mask-composite: intersect;
 }

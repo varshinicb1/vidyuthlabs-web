@@ -12,7 +12,7 @@ const USES: Use[] = [
     title: 'Water',
     text: 'Lead and cadmium in drinking water, read against the BIS IS 10500 limits.',
     status: 'In development',
-    alt: 'AnalyteX beside a glass of water on a kitchen counter',
+    alt: 'AnalyteX beside a glass of water on a kitchen table',
   },
   {
     id: 'soil',
@@ -33,7 +33,7 @@ const USES: Use[] = [
     title: 'Fish',
     text: 'Lead and cadmium in fish and seafood, where the catch comes in.',
     status: 'In development',
-    alt: 'AnalyteX on a crate of fish on ice at the pier',
+    alt: 'AnalyteX beside a tray of fish on ice',
   },
 ];
 

@@ -19,21 +19,21 @@ for name in ("l", "s", "rest"):
 
 
 def save(image, name, quality):
-    image.save(os.path.join(out, name), quality=quality, method=6)
+    image.save(os.path.join(out, name), quality=quality, method=6, use_sharp_yuv=True)
 
 
 def sequence(name):
     n = int(name[:4])
     image = Image.open(os.path.join(frames, name)).convert("RGB")
-    save(image, f"l/{n:03}.webp", 78)
+    save(image, f"l/{n:03}.webp", 92)
     if n % 2 == 0:
-        save(image.resize((800, 800), Image.LANCZOS), f"s/{n:03}.webp", 74)
+        save(image.resize((800, 800), Image.LANCZOS), f"s/{n:03}.webp", 88)
 
 
 def rest(beat):
     path = os.path.join(rests, f"{RESTS[beat]:04}.png")
     if os.path.exists(path):
-        save(Image.open(path).convert("RGB"), f"rest/{beat}.webp", 84)
+        save(Image.open(path).convert("RGB"), f"rest/{beat}.webp", 95)
 
 
 with ThreadPoolExecutor(4) as pool:

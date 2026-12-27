@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { ArrowDown, Check, FlaskConical, Pipette, Play } from 'lucide-react';
-import { BEAT_COUNT, frameAt, panelOpacity, RESTS } from './timeline';
+import { BEAT_COUNT, frameAt, panelOpacity, RESTS, scanAt } from './timeline';
 import { FrameLoader, restUrl } from './frames';
 import './film.css';
 
@@ -174,6 +174,7 @@ function ScrollFilm({ onRegister }: { onRegister: () => void }) {
   useEffect(() => {
     const root = section.current;
     const view = canvas.current;
+    const stage = view.parentElement!;
     const context = view.getContext('2d', { alpha: false })!;
     const panels = [...root.querySelectorAll<HTMLElement>('[data-panel]')];
     const dots = [...root.querySelectorAll<HTMLElement>('[data-dot]')];
@@ -226,7 +227,10 @@ function ScrollFilm({ onRegister }: { onRegister: () => void }) {
 
       stills.forEach((still, beat) => {
         const near = Math.abs(position - beat) < 0.8;
-        if (near && !still.src) still.src = restUrl(beat);
+        if (near && !still.src) {
+          still.onload = schedule;
+          still.src = restUrl(beat);
+        }
         still.style.opacity = shown === RESTS[beat] && still.complete && still.naturalWidth ? '1' : '0';
       });
 
@@ -238,11 +242,15 @@ function ScrollFilm({ onRegister }: { onRegister: () => void }) {
         dots[beat].dataset.active = String(Math.round(position) === beat);
       });
 
+      // The close-up runs out of the picture on the left: fade it over a longer way there.
+      const close = Math.min(Math.max(1 - Math.abs(shown - 168) / 32, 0) * 2, 1);
+      stage.style.setProperty('--fade-left', `${(7 + 23 * close).toFixed(1)}%`);
+
       const step = position < 3.75 ? 0 : position < 4.05 ? 1 : 2;
       steps.forEach((item, i) => {
         item.dataset.state = i < step ? 'done' : i === step ? 'now' : 'next';
       });
-      const scan = Math.min(Math.max((position - 4.6) / 0.6, 0), 1);
+      const scan = scanAt(shown);
       percent.textContent = `${Math.round(scan * 100)}%`;
       line.style.strokeDashoffset = String(1 - scan);
     }

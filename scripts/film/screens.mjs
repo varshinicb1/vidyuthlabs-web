@@ -30,7 +30,7 @@ h1{position:absolute;left:24px;top:76px;font-size:34px;font-weight:700;letter-sp
 .scale span{position:absolute;top:22px;font-size:14px;color:#ffffffa8;transform:translateX(-50%)}
 </style><div class="bar"><span>9:41</span><span class="bat"><i></i></span></div><div class="cam"></div>
 <h1>Lead in water</h1><div class="sub">Example, not a measurement</div>
-<div class="g" id="res"><div class="row"><div class="big"><span id="num">12</span><span class="unit">ppb</span></div><div class="pill">Above limit</div></div>
+<div class="g" id="res"><div class="row"><div class="big"><span id="num">12</span><span class="unit">ppb</span></div><div class="pill" id="pill">Above limit</div></div>
 <div class="scale"><b id="dot"></b><span style="left:50%">Limit 10</span></div></div>
 <div class="g" id="scan"><div class="row"><span class="k" id="st"></span><span class="v" id="pc"></span></div><canvas id="c" width="972" height="720" style="display:block;width:324px;margin-top:12px"></canvas></div>
 <div class="g" id="next"><div class="k" id="a"></div><div class="v" id="b" style="font-size:15px;margin-top:5px"></div></div>
@@ -39,7 +39,7 @@ const sig=x=>.08+.1*x+.7*Math.exp(-(((x-.56)/.085)**2))+.05*Math.exp(-(((x-.2)/.
 const $=i=>document.getElementById(i),e=(t,a,b)=>{t=Math.min(Math.max((t-a)/(b-a),0),1);return t*t*(3-2*t)};
 window.draw=t=>{const s=e(t,0,.5)*.35+Math.min(Math.max(t/.52,0),1)*.65,r=e(t,.55,.78),h=240;
  $('res').style.cssText='top:158px;opacity:'+e(t,.66,.78)+';transform:scale('+(.94+.06*r)+')';
- $('num').textContent=Math.round(12*e(t,.6,.86));$('dot').style.left=60*e(t,.6,.88)+'%';
+ $('num').textContent=Math.round(12*e(t,.6,.86));$('dot').style.left=60*e(t,.6,.88)+'%';$('pill').style.opacity=e(t,.8,.88);
  const H=360-110*r;$('scan').style.top=158+232*r+'px';$('c').height=H*3-170;$('c').style.height=(H*3-170)/3+'px';
  $('st').textContent=s<1?'Scanning':'Scan complete';$('pc').textContent=Math.round(s*100)+'%';
  const g=$('c').getContext('2d'),W=972,Y=$('c').height,px=x=>x*W,py=v=>Y-6-v*(Y-20);g.clearRect(0,0,W,Y);
