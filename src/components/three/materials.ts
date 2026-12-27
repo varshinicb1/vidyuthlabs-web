@@ -1,6 +1,6 @@
 import * as THREE from 'three';
 
-/** Materials by the names that scripts/models/export.py gives the parts. */
+/** Materials of the NanoX strip by the names that scripts/models/export.py gives the parts. */
 
 const GOLD = '#d2a052';
 // keeps gold from going brown where it reflects the dark side of the studio
@@ -48,15 +48,6 @@ const phys = (p: THREE.MeshPhysicalMaterialParameters) => new THREE.MeshPhysical
 
 export function createMaterials() {
   return {
-    // AnalyteX
-    case: std({ color: '#26272b', metalness: 0.9, roughness: 0.42 }),
-    plate: phys({ color: '#050506', roughness: 0.16, clearcoat: 1, clearcoatRoughness: 0.04 }),
-    gold: std({ color: GOLD, metalness: 1, roughness: 0.28, ...LIFT }),
-    button: std({ color: '#17181a', metalness: 0.3, roughness: 0.42 }),
-    print: std({ color: '#b9b9b6', roughness: 0.6 }),
-    guide: std({ color: '#0b0b0c', roughness: 0.6 }),
-    lamp: std({ color: '#d8dde0', roughness: 0.3, emissive: '#fff1d6', emissiveIntensity: 1 }),
-    // NanoX
     ceramic: phys({ color: '#d9d4ca', roughness: 0.5, clearcoat: 0.15, clearcoatRoughness: 0.5 }),
     ink: phys({ color: '#070708', roughness: 0.38, clearcoat: 0.5, clearcoatRoughness: 0.25 }),
     carbon: std({ color: '#17171a', roughness: 0.6 }),
@@ -67,7 +58,6 @@ export function createMaterials() {
     sensing: phys({ color: '#ffffff', metalness: 1, roughness: 1, clearcoat: 0.4, clearcoatRoughness: 0.15, ...sensingMaps() }),
   } satisfies Record<string, THREE.Material>;
 }
-export type Materials = ReturnType<typeof createMaterials>;
 
 /** Clone of a model with the site's materials on it (geometry stays shared). */
 export function dress(model: THREE.Object3D, materials: Partial<Record<string, THREE.Material>>) {
@@ -76,7 +66,6 @@ export function dress(model: THREE.Object3D, materials: Partial<Record<string, T
     if (!(o instanceof THREE.Mesh)) return;
     const name = (o.material as THREE.Material).name;
     o.material = materials[name] ?? o.material;
-    o.castShadow = o.receiveShadow = true;
     if (name === 'sensing' && !o.geometry.attributes.uv) planarUv(o.geometry);
   });
   return copy;

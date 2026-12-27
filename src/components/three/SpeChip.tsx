@@ -1,17 +1,18 @@
 import { useEffect, useMemo, useRef } from 'react';
 import { useFrame } from '@react-three/fiber';
 import * as THREE from 'three';
-import { createMaterials, dress } from '../story/materials';
-import { useModel } from '../story/models';
+import { useGLTF } from '@react-three/drei';
+import { createMaterials, dress } from './materials';
 
 /**
- * The NanoX strip (the same model as in the homepage story) with the sensing
+ * The NanoX strip with the sensing
  * layer in the colour of a catalogue item. It rocks gently and stays face-on;
  * dragging still turns it freely.
  */
 export function SpeChip({ coating }: { coating: string }) {
   const group = useRef<THREE.Group>(null!);
-  const nanox = useModel('nanox');
+  // (path, no Draco, Meshopt): the Meshopt decoder is bundled, Draco's would come from a CDN
+  const nanox = useGLTF('/models/nanox.glb', false, true).scene;
   const materials = useMemo(() => {
     const all = createMaterials();
     all.sensing.emissive.set(coating);

@@ -8,3 +8,4 @@ coverage/
 !.env.example
 waitlist.db
 .playwright-mcp/
+__pycache__/

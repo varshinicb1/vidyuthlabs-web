@@ -2,16 +2,15 @@
 @import "tailwindcss";
 
 @theme {
-  --font-sans: "Inter Variable", "Inter", ui-sans-serif, system-ui, sans-serif;
-  --color-primary-light: #ffffff;
-  --color-primary-dark: #000000;
+  /* The system face on Apple devices, Inter everywhere else. */
+  --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Inter Variable", "Inter", system-ui, sans-serif;
   /* Accent: the gold of the VidyuthLabs logo dot (#b88a44). 400 is 9:1 on black (WCAG AAA). */
   --color-gold-300: #f0c878;
   --color-gold-400: #d4a24c;
   --color-gold-500: #b88a44;
-  --color-accent-coral: #ff4d6d;
-  --color-surface-light: #f8fafc;
-  --color-surface-dark: #0f172a;
+  /* Secondary and tertiary text: 8:1 and 5:1 on black. */
+  --color-muted: #a1a1a6;
+  --color-dim: #86868b;
 }
 
 @layer base {
@@ -19,37 +18,94 @@
   html {
     background-color: #000;
     color-scheme: dark;
+    scroll-behavior: smooth;
+    scroll-padding-top: 4rem;
   }
   body {
-    @apply antialiased transition-colors duration-1000;
+    @apply antialiased;
+    text-rendering: optimizeLegibility;
   }
-}
-
-@layer components {
-  /* Warm pool of light behind the 3D stage; the stage is the left half from lg up, the top half below. */
-  .story-glow {
-    position: absolute;
-    inset: 0;
-    background: radial-gradient(ellipse 75% 38% at 50% 27%, rgb(74 60 42 / 0.55), rgb(28 24 20 / 0.4) 45%, transparent 75%);
+  :focus-visible {
+    outline: 2px solid var(--color-gold-400);
+    outline-offset: 3px;
   }
-  @media (min-width: 64rem) {
-    .story-glow {
-      background: radial-gradient(ellipse 42% 62% at 26% 48%, rgb(74 60 42 / 0.55), rgb(28 24 20 / 0.4) 45%, transparent 75%);
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
     }
   }
 }
 
-@layer utilities {
-  .glass-card-light {
-    @apply bg-white/70 backdrop-blur-md border border-white/20 shadow-[0_8px_30px_rgb(0,0,0,0.04)];
+@layer components {
+  .section {
+    @apply mx-auto w-full max-w-[80rem] px-5 py-16 sm:px-8 md:py-24 lg:px-10 lg:py-32;
   }
-  .glass-card-dark {
-    @apply bg-black/60 backdrop-blur-md border border-white/10 shadow-[0_8px_30px_rgb(0,0,0,0.12)];
+  .headline {
+    font-size: clamp(2.25rem, 1.4rem + 3.4vw, 4.25rem);
+    font-weight: 650;
+    letter-spacing: -0.035em;
+    line-height: 1.04;
+    text-wrap: balance;
   }
-  .text-gradient {
-    @apply bg-clip-text text-transparent bg-gradient-to-r from-teal-500 to-emerald-400;
+  .lede {
+    @apply mt-4 max-w-[36rem] text-muted;
+    font-size: clamp(1.125rem, 1rem + 0.5vw, 1.4375rem);
+    font-weight: 450;
+    letter-spacing: -0.014em;
+    line-height: 1.4;
+    text-wrap: pretty;
   }
-  .text-gradient-coral {
-    @apply bg-clip-text text-transparent bg-gradient-to-r from-rose-500 to-rose-400;
+  .eyebrow {
+    @apply mb-3 text-[0.9375rem] font-semibold text-gold-400;
+  }
+  .statement {
+    @apply max-w-5xl text-dim;
+    font-size: clamp(1.875rem, 1.1rem + 3.2vw, 3.75rem);
+    font-weight: 600;
+    letter-spacing: -0.032em;
+    line-height: 1.12;
+    text-wrap: pretty;
+  }
+  .card {
+    @apply rounded-[1.75rem] bg-[#111113];
+  }
+
+  /* Glass: a thin pane with a lit upper edge. */
+  .glass {
+    background: linear-gradient(165deg, rgb(255 255 255 / 0.15), rgb(255 255 255 / 0.05) 60%);
+    -webkit-backdrop-filter: blur(24px) saturate(170%);
+    backdrop-filter: blur(24px) saturate(170%);
+    box-shadow:
+      inset 0 0 0 1px rgb(255 255 255 / 0.09),
+      inset 0 1px 0 rgb(255 255 255 / 0.2),
+      0 12px 32px rgb(0 0 0 / 0.35);
+  }
+  /* For panes that carry a lot of text over a busy page. */
+  .glass-strong {
+    background: linear-gradient(165deg, rgb(58 58 62 / 0.86), rgb(26 26 29 / 0.88) 60%);
+  }
+
+  .button {
+    @apply inline-flex min-h-12 cursor-pointer items-center justify-center gap-2 rounded-full px-6 text-[1.0625rem] font-medium tracking-tight whitespace-nowrap transition duration-200 active:scale-[0.98];
+  }
+  .button.glass:hover {
+    @apply bg-white/10;
+  }
+  .button svg {
+    width: 1.125rem;
+    height: 1.125rem;
+  }
+  .button-gold {
+    @apply bg-gold-400 text-black hover:bg-gold-300;
+  }
+  .button-light {
+    @apply bg-white text-black hover:bg-white/85;
+  }
+  .button-small {
+    @apply min-h-9 px-4 text-sm;
+  }
+
+  .field {
+    @apply rounded-xl border border-white/12 bg-black/35 px-4 py-3 text-white transition-colors placeholder:text-white/45 focus:border-gold-400 focus:outline-none;
   }
 }

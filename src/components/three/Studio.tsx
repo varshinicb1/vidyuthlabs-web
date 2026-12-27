@@ -5,7 +5,7 @@ import * as THREE from 'three';
 /**
  * Photo studio, built in the page (no image to download): a dark room with soft
  * lights that fade out at their edges. It lights the scene, and its gradients
- * are what the glossy front plate and the gold reflect.
+ * are what the gold reflects.
  */
 const ROOM = /* glsl */ `
   varying vec3 vDir;
@@ -34,7 +34,7 @@ const ROOM = /* glsl */ `
   }
 `;
 
-export function Studio({ resolution = 512, shadows = true }: { resolution?: number; shadows?: boolean }) {
+export function Studio() {
   const room = useMemo(
     () =>
       new THREE.ShaderMaterial({
@@ -47,26 +47,12 @@ export function Studio({ resolution = 512, shadows = true }: { resolution?: numb
   );
   return (
     <>
-      <Environment resolution={resolution} frames={1}>
+      <Environment resolution={256} frames={1}>
         <mesh material={room} scale={50}>
           <sphereGeometry args={[1, 64, 32]} />
         </mesh>
       </Environment>
-      <directionalLight
-        position={[6, 14, 12]}
-        intensity={1.1}
-        color="#fff4e6"
-        castShadow={shadows}
-        shadow-mapSize={[1024, 1024]}
-        shadow-camera-left={-9}
-        shadow-camera-right={9}
-        shadow-camera-top={9}
-        shadow-camera-bottom={-9}
-        shadow-camera-near={1}
-        shadow-camera-far={40}
-        shadow-normalBias={0.03}
-        shadow-radius={6}
-      />
+      <directionalLight position={[6, 14, 12]} intensity={1.1} color="#fff4e6" />
     </>
   );
 }

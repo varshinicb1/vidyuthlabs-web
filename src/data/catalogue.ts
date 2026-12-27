@@ -30,8 +30,6 @@ export interface SpeItem {
   forWho: string;
   /** working-electrode coating colour for the 3D model */
   coating: string;
-  /** UI accent (tailwind-friendly rgb) */
-  accent: string;
 }
 
 export const CATALOGUE: SpeItem[] = [
@@ -52,7 +50,6 @@ export const CATALOGUE: SpeItem[] = [
     ],
     forWho: 'Water utilities · NGOs · environmental agencies · field researchers',
     coating: '#2aa9ff',
-    accent: '42,169,255',
   },
   {
     id: 'food',
@@ -71,7 +68,6 @@ export const CATALOGUE: SpeItem[] = [
     ],
     forWho: 'Spice traders · brands · exporters · QC teams',
     coating: '#ffb020',
-    accent: '255,176,32',
   },
   {
     id: 'seafood',
@@ -90,7 +86,6 @@ export const CATALOGUE: SpeItem[] = [
     ],
     forWho: 'Food-safety laboratories · inspectors · exporters’ QC · researchers',
     coating: '#18c39a',
-    accent: '24,195,154',
   },
   {
     id: 'soil',
@@ -109,7 +104,6 @@ export const CATALOGUE: SpeItem[] = [
     ],
     forWho: 'Agronomists · research farms · compost makers · soil labs',
     coating: '#9bd14b',
-    accent: '155,209,75',
   },
   {
     id: 'research',
@@ -128,7 +122,6 @@ export const CATALOGUE: SpeItem[] = [
     ],
     forWho: 'Universities · sensor R&D teams · electrochemistry labs · educators',
     coating: '#b892ff',
-    accent: '184,146,255',
   },
   {
     id: 'industrial',
@@ -147,6 +140,5 @@ export const CATALOGUE: SpeItem[] = [
     ],
     forWho: 'Manufacturing QC · electroplating · effluent treatment',
     coating: '#ff5c6c',
-    accent: '255,92,108',
   },
 ];

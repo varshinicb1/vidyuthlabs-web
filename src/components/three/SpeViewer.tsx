@@ -2,7 +2,7 @@ import { Suspense } from 'react';
 import { Canvas } from '@react-three/fiber';
 import { OrbitControls } from '@react-three/drei';
 import { SpeChip } from './SpeChip';
-import { Studio } from '../story/Studio';
+import { Studio } from './Studio';
 import { LazyMount } from './LazyMount';
 
 /**
@@ -28,7 +28,7 @@ export function SpeViewer({ coating }: { coating: string }) {
           camera.updateProjectionMatrix();
         }}
       >
-        <Studio resolution={256} shadows={false} />
+        <Studio />
         <Suspense fallback={null}>
           <SpeChip coating={coating} />
         </Suspense>

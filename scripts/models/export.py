@@ -1,12 +1,11 @@
-"""Web models of AnalyteX and NanoX for the homepage story.
+"""The NanoX strip, for the sensor catalogue and for the homepage film (scripts/film).
 
-AnalyteX comes from the enclosure CAD (the STL files of the V2 Li enclosure kit), the same
-parts our product renders are made from. NanoX is the strip of the brochure renders
-(34 x 10 mm, three printed electrodes), rebuilt here with the same dimensions.
+34 x 10 mm, three printed electrodes: the strip of the brochure renders, rebuilt here with the
+same dimensions.
 
 Usage (Python 3.13, `pip install bpy`):
-    python scripts/models/export.py <enclosure-kit>/cad <font.ttf|otf> <out dir>
-then compress each file (see scripts/models/README.md).
+    python scripts/models/export.py <font.ttf|otf> <out dir>
+then compress the file (see scripts/models/README.md).
 
 Units: 1 = 10 mm. Z is the front face, Y the strip end; the strip's own origin is its centre.
 """
@@ -16,22 +15,9 @@ import sys
 
 import bpy
 
-CAD, FONT, OUT = sys.argv[1:4]
+FONT, OUT = (sys.argv[1:] + [""] * 2)[:2]
 MM = 0.1
 STRIP_T = 0.5  # substrate thickness, mm
-
-# part -> material name; the site assigns the real materials by these names
-PARTS = {
-    "tub": "case",
-    "front_plate": "plate",
-    "front_emblem": "gold",
-    "button_ring": "gold",
-    "button_cap": "button",
-    "front_graphics": "print",
-    "light_pipe": "lamp",
-    "strip_guide": "guide",
-    "probe_port": "guide",
-}
 
 
 def reset():
@@ -105,16 +91,6 @@ def export(path):
     print("wrote", path, os.path.getsize(path))
 
 
-def analytex():
-    reset()
-    for part, name in PARTS.items():
-        bpy.ops.wm.stl_import(filepath=os.path.join(CAD, part + ".stl"), global_scale=MM)
-        o = bpy.context.object
-        weld(o)
-        finish(o, name)
-    export(os.path.join(OUT, "analytex.glb"))
-
-
 # ---- NanoX, drawn in the render scene's frame (x along the strip, contacts at +x), then turned
 def turn(x, y):
     return (y * MM, -x * MM)
@@ -166,8 +142,8 @@ def text(body, size, x, y, z, name, spacing=1.0):
     return finish(bpy.context.object, name)
 
 
-def nanox():
-    reset()
+def nanox_parts():
+    """The strip as joined objects, one per material name."""
     t, cx = STRIP_T, -10
     prism(rrect(-17, -5, 17, 5, 0.6), 0, t, "ceramic", bevel=0.12)
     prism(arc(cx, 2.0, 0, 2 * math.pi * 95 / 96, 95), t, 0.045, "sensing", bevel=0.015)
@@ -188,8 +164,13 @@ def nanox():
     bpy.data.objects.remove(hole)
     text("NanoX", 2.1, 0.2, -0.45, t + 0.064, "goldprint")
     text("VIDYUTHLABS", 0.62, 0.25, -1.75, t + 0.064, "greyprint", spacing=1.6)
+
+
+def nanox():
+    reset()
+    nanox_parts()
     export(os.path.join(OUT, "nanox.glb"))
 
 
-analytex()
-nanox()
+if __name__ == "__main__":
+    nanox()
