@@ -11,6 +11,7 @@ beside the picture.
 | `uses.py` | The stills of water, soil, food, fish and the strips |
 | `fetch_assets.py` | The CC0 models, surfaces and skies that `uses.py` needs (Poly Haven, Khronos) |
 | `encode.py` | WebP files for `public/film` (large set, small set, sharp stills of each beat) |
+| `encode_uses.py` | WebP files for `public/uses` (the real-world pictures and the strips) |
 
 ```bash
 pip install bpy pillow                     # Python 3.13

@@ -84,7 +84,7 @@ export default function App() {
                 Browse the sensors <ArrowRight className="h-4 w-4" />
               </button>
             </div>
-            <img src="/uses/strips.webp" alt="A row of NanoX sensor strips" width={1200} height={1200} loading="lazy" decoding="async" className="h-auto w-full" />
+            <img src="/uses/strips.webp" alt="A row of NanoX sensor strips" width={1200} height={660} loading="lazy" decoding="async" className="h-auto w-full p-4 mix-blend-lighten" />
           </div>
         </section>
 

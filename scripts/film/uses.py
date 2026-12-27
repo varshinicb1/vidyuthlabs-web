@@ -2,7 +2,7 @@
 NanoX strips. Same product model as film.py, in scenes built from CC0 assets (fetch_assets.py).
 
     python scripts/film/uses.py <cad dir> <screens dir> <out dir> --assets <assets dir>
-        [--scenes water,soil,food,fish,strips] [--width 1600] [--samples 160]
+        [--scenes water,soil,food,fish,strips] [--width 1600] [--samples 80]
 """
 import math
 import os
@@ -224,18 +224,18 @@ class Still(base.Film):
 
     # -- scenes
     def water(self):
-        self.sky("brown_photostudio_02", 118, 1.1)
+        self.sky("brown_photostudio_02", 118, 1.1, mirrored=0.7)
         self.surface("wood_table_001", 150, 75, tint=(0.80, 0.94, 1.0))
         self.place(-3.8, 0.4, -148)
         glass = mat("tumbler", (1, 1, 1), rough=0, trans=1, ior=1.5)
         water = mat("drink", (0.985, 0.995, 1), rough=0, trans=1, ior=1.333)
         gx, gy, r, h = 7.2, 3.6, 3.6, 11.0
-        base_t, wall = 0.8, 0.2
+        base_t, wall = 0.45, 0.2
         ri = r - wall
-        self.lathe([(0, 0), (r - 0.75, 0), (r - 0.5, 0.12), (r - 0.42, 0.4), (r, h - 0.1), (r - wall / 2, h), (ri, h - 0.1), (ri - 0.42, base_t + 0.35), (ri - 0.8, base_t), (0, base_t)], glass, gx, gy)
+        self.lathe([(0, 0), (r - 0.75, 0), (r - 0.5, 0.12), (r - 0.42, 0.4), (r, h - 0.1), (r - wall / 2, h), (ri, h - 0.1), (ri - 0.42, base_t + 0.35), (ri - 0.8, base_t), (0, base_t)], glass, gx, gy, 0.04)
         fill = 8.2
         rf = ri - 0.42 + 0.42 * (fill - base_t - 0.35) / (h - base_t - 0.45)
-        self.lathe([(0, base_t + 0.01), (ri - 0.8, base_t + 0.01), (ri - 0.415, base_t + 0.36), (rf + 0.004, fill), (rf - 0.12, fill - 0.07), (rf - 0.35, fill - 0.09), (0, fill - 0.09)], water, gx, gy)
+        self.lathe([(0, base_t + 0.01), (ri - 0.8, base_t + 0.01), (ri - 0.415, base_t + 0.36), (rf + 0.004, fill), (rf - 0.12, fill - 0.07), (rf - 0.35, fill - 0.09), (0, fill - 0.09)], water, gx, gy, 0.04)
         self.load("potted_plant_04", -17, 46, 0, 30, 1.0)
         self.load("lemon", 18.5, 16, 0, 40, 0.75)
         self.load("lemon", 25, 21, 0, 160, 0.75)
@@ -254,7 +254,7 @@ class Still(base.Film):
         self.look((-9, -43, 13.5), (1.6, 2.5, 4.4), 56, 1.5, focus=(-2, -3, 2))
 
     def food(self):
-        self.sky("brown_photostudio_02", 200, 1.25)
+        self.sky("brown_photostudio_02", 200, 1.25, mirrored=0.3)
         self.surface("wood_table_worn", 400, 120)
         self.place(-4.6, -1.2, -150)
         brass = mat("brass", (0.80, 0.52, 0.22), metal=1, rough=0.26, grain=0.3, grain_scale=4)
@@ -356,7 +356,7 @@ if __name__ == "__main__":
     ap = base.ap
     ap.add_argument("--assets", required=True)
     ap.add_argument("--scenes", default="water,soil,food,fish,strips")
-    ap.set_defaults(size=1600, samples=160)
+    ap.set_defaults(size=1600, samples=80)
     args = ap.parse_args()
     os.makedirs(args.out, exist_ok=True)
     for name in args.scenes.split(","):
