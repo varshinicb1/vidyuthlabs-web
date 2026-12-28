@@ -1,12 +1,13 @@
 # NanoX web model
 
-`public/models/nanox.glb` is the NanoX strip of the product renders, used by the sensor catalogue.
+`public/models/nanox.glb` is the NanoX strip of the product renders, used by the sensor catalogue. Its back carries the
+VidyuthLabs logo and name.
 
 Rebuild (Python 3.13, Node):
 
 ```bash
 pip install bpy
-python scripts/models/export.py Inter-Medium.otf /tmp/models
+python scripts/models/export.py Inter-Medium.otf /tmp/models front_emblem.stl
 npx @gltf-transform/cli optimize /tmp/models/nanox.glb public/models/nanox.glb \
   --compress meshopt --simplify false --palette false --instance false
 ```

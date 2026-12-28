@@ -3,7 +3,7 @@
  * two columns when the window is wide, picture above text when it is not.
  */
 .film {
-  height: 820svh;
+  height: 640svh;
 }
 
 .film-pin {
@@ -24,10 +24,27 @@
   width: var(--stage);
   height: var(--stage);
   justify-self: center;
-  /* close-ups run past the frame: fade them out instead of cutting them */
-  mask-image: linear-gradient(to right, transparent, #000 var(--fade-left, 7%), #000 93%, transparent),
-    linear-gradient(to bottom, transparent, #000 7%, #000 93%, transparent);
-  mask-composite: intersect;
+  isolation: isolate;
+}
+/*
+ * Close-ups run past the frame: fade them into the black page. Plain gradients on
+ * top, not a mask, which the browser would have to redraw with every frame.
+ */
+.film-stage::before,
+.film-stage::after {
+  content: '';
+  position: absolute;
+  z-index: 1;
+  inset: -1px;
+  pointer-events: none;
+}
+.film-stage::before {
+  background: linear-gradient(to right, #000, transparent 7%, transparent 93%, #000),
+    linear-gradient(to bottom, #000, transparent 7%, transparent 93%, #000);
+}
+.film-stage::after {
+  background: linear-gradient(to right, #000, transparent 30%);
+  opacity: var(--close, 0);
 }
 .film-stage canvas,
 .film-stage img {
@@ -37,7 +54,7 @@
   height: 100%;
 }
 .film-stage div img {
-  transition: opacity 0.25s linear;
+  transition: opacity 0.2s linear;
 }
 
 .film-copy {
@@ -68,6 +85,8 @@
   text-wrap: balance;
 }
 .film-title-hero {
+  /* the gradient fills the letters only as far as the box goes */
+  width: max-content;
   font-size: clamp(2.75rem, 1.6rem + 5.4vw, 5rem);
   letter-spacing: -0.04em;
   line-height: 1;
@@ -102,6 +121,9 @@
 
 /* Glass widgets */
 .film-widget {
+  /* nothing but black behind these: a blur would cost time and show nothing */
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
   width: 100%;
   max-width: 21rem;
   margin-top: 1rem;
@@ -254,11 +276,13 @@
 @media (min-aspect-ratio: 6/5) {
   .film-pin {
     --stage: min(100svh, 58vw);
-    --side: max(1.5rem, (100vw - 100rem) / 2, env(safe-area-inset-left));
+    /* never so narrow that the picture leaves no room for the words */
+    --margin: max(0px, (100vw - max(100rem, 172svh)) / 2);
+    --side: max(1.5rem, var(--margin), env(safe-area-inset-left));
     grid-template-rows: 1fr;
     grid-template-columns: minmax(0, 1fr) var(--stage);
     align-items: center;
-    padding: 0 max(0px, (100vw - 100rem) / 2) 0 calc(var(--side) + 4.5vw);
+    padding: 0 var(--margin) 0 calc(var(--side) + 4.5vw);
   }
   .film-stage {
     grid-column: 2;

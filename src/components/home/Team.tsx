@@ -1,6 +1,6 @@
 import { LINKEDIN, whatsappLink } from '../../config';
 import founderImg from '../../assets/varshini.webp';
-import manjunathaImg from '../../assets/manjunatha.jpg';
+import manjunathaImg from '../../assets/manjunatha.webp';
 import rishithejImg from '../../assets/rishithej.webp';
 
 interface TeamMember {

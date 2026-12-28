@@ -15,7 +15,7 @@ export const RESTS = [0, 60, 96, 132, 176, 236, 280];
 export const BEAT_COUNT = RESTS.length;
 
 /** Half the length of a rest, in beats. */
-const REST = 0.16;
+const REST = 0.09;
 
 const smooth = (x: number) => x * x * (3 - 2 * x);
 

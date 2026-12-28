@@ -4,7 +4,7 @@
 
 <frames>  0000.png to 0280.png, the full sequence
 <rests>   the same names at 2000 px, only the frames in RESTS (src/components/film/timeline.ts)
-Output:   l/NNN.webp every frame, s/NNN.webp every second frame at 800 px, rest/<beat>.webp
+Output:   l/NNN.webp every frame, s/NNN.webp the same at 800 px, rest/<beat>.webp
 """
 import os
 import sys
@@ -26,8 +26,7 @@ def sequence(name):
     n = int(name[:4])
     image = Image.open(os.path.join(frames, name)).convert("RGB")
     save(image, f"l/{n:03}.webp", 92)
-    if n % 2 == 0:
-        save(image.resize((800, 800), Image.LANCZOS), f"s/{n:03}.webp", 88)
+    save(image.resize((800, 800), Image.LANCZOS), f"s/{n:03}.webp", 88)
 
 
 def rest(beat):

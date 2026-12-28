@@ -4,7 +4,8 @@
 same dimensions.
 
 Usage (Python 3.13, `pip install bpy`):
-    python scripts/models/export.py <font.ttf|otf> <out dir>
+    python scripts/models/export.py <font.ttf|otf> <out dir> <front_emblem.stl>
+(front_emblem.stl is the logo as printed on the reader, from the AnalyteX enclosure kit)
 then compress the file (see scripts/models/README.md).
 
 Units: 1 = 10 mm. Z is the front face, Y the strip end; the strip's own origin is its centre.
@@ -15,7 +16,7 @@ import sys
 
 import bpy
 
-FONT, OUT = (sys.argv[1:] + [""] * 2)[:2]
+FONT, OUT, EMBLEM = (sys.argv[1:] + [""] * 3)[:3]
 MM = 0.1
 STRIP_T = 0.5  # substrate thickness, mm
 
@@ -166,9 +167,41 @@ def nanox_parts():
     text("VIDYUTHLABS", 0.62, 0.25, -1.75, t + 0.064, "greyprint", spacing=1.6)
 
 
+def turn_over(o):
+    """From the front face to the back: half a turn about the strip's long axis."""
+    bpy.ops.object.select_all(action="DESELECT")
+    o.select_set(True)
+    bpy.context.view_layer.objects.active = o
+    bpy.ops.object.transform_apply(location=True, rotation=True, scale=True)
+    o.rotation_euler = (0, math.pi, 0)
+    o.location = (0, 0, STRIP_T * MM)
+    bpy.ops.object.transform_apply(location=True, rotation=True, scale=True)
+
+
+def nanox_back():
+    """The maker's side: the logo and the name, in gold on the same black print as the front."""
+    t = STRIP_T
+    turn_over(prism(rrect(-15.8, -4.3, 15.8, 4.3, 0.5), t, 0.04, "ink"))
+    bpy.ops.wm.stl_import(filepath=EMBLEM)
+    logo = bpy.context.object
+    low = [min(v.co[i] for v in logo.data.vertices) for i in range(3)]
+    high = [max(v.co[i] for v in logo.data.vertices) for i in range(3)]
+    size = 6.2 * MM / max(high[0] - low[0], high[1] - low[1])
+    x, y = turn(-10.6, 0)
+    logo.scale = (size, size, 0.02 * MM / (high[2] - low[2]))
+    for v in logo.data.vertices:
+        v.co = [v.co[i] - (low[i] + high[i]) / 2 for i in range(3)]
+    logo.rotation_euler = (0, 0, -math.pi / 2)
+    logo.location = (x, y, (t + 0.05) * MM)
+    turn_over(finish(logo, "goldprint"))
+    turn_over(text("VidyuthLabs", 3.3, -5.9, -0.75, t + 0.044, "goldprint"))
+    turn_over(text("vidyuthlabs.com", 1.0, -5.75, -2.6, t + 0.044, "greyprint", spacing=1.15))
+
+
 def nanox():
     reset()
     nanox_parts()
+    nanox_back()
     export(os.path.join(OUT, "nanox.glb"))
 
 

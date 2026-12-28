@@ -1,8 +1,11 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { ArrowDown, Check, FlaskConical, Pipette, Play } from 'lucide-react';
-import { BEAT_COUNT, frameAt, panelOpacity, RESTS, scanAt } from './timeline';
+import { BEAT_COUNT, FRAME_COUNT, frameAt, panelOpacity, RESTS, scanAt } from './timeline';
 import { FrameLoader, restUrl } from './frames';
 import './film.css';
+
+/** How closely the picture follows the scroll position: the time to cover two thirds of the way. */
+const FOLLOW_MS = 28;
 
 interface Beat {
   id: string;
@@ -184,75 +187,117 @@ function ScrollFilm({ onRegister }: { onRegister: () => void }) {
     const line = root.querySelector<SVGPathElement>('[data-scan-line]')!;
 
     let request = 0;
-    let shown = -1; // frame on screen, eased towards the scroll position
-    let drawn: HTMLImageElement | undefined;
+    let shown = -1; // frame on screen
+    let last = 0; // time of the update before this one, 0 after a pause
+    let lastTarget = -1;
+    let drawn = '';
 
     const schedule = () => {
       request ||= requestAnimationFrame(update);
     };
-    const { saveData } = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection ?? {};
-    const stagePixels = view.clientWidth * Math.min(window.devicePixelRatio, 2);
-    const loader = new FrameLoader(saveData || stagePixels < 900, () => {
-      drawn = undefined;
-      schedule();
+    const { saveData = false } = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection ?? {};
+    const small = saveData || view.clientWidth * Math.min(window.devicePixelRatio, 2) < 900;
+    const loader = new FrameLoader(small, saveData, (n) => {
+      if (Math.abs(n - shown) < 40) schedule();
     });
 
+    // Never more pixels than the frames have: the compositor scales the canvas for free.
     const resize = () => {
-      const side = Math.round(Math.min(view.clientWidth * window.devicePixelRatio, 1600));
+      const side = Math.min(Math.round(view.clientWidth * window.devicePixelRatio), small ? 800 : 1200);
       if (view.width !== side) {
         view.width = view.height = side;
-        drawn = undefined;
+        drawn = '';
       }
       schedule();
     };
 
-    function update() {
+    /** Writes to the page only what has changed: every write costs a style pass. */
+    const written = new Map<string, string>();
+    const write = (key: string, value: string, apply: (value: string) => void) => {
+      if (written.get(key) === value) return;
+      written.set(key, value);
+      apply(value);
+    };
+
+    /** Draws the film at a frame between two stills by blending them, so slow scrolling glides. */
+    function draw(n: number) {
+      const [from, to, mix] = loader.around(n);
+      const a = loader.picture(from);
+      const b = loader.picture(to);
+      const blend = Math.round(mix * 8) / 8;
+      if (a && b) {
+        const key = blend === 1 ? `${to}` : blend === 0 ? `${from}` : `${from}+${blend}`;
+        if (key === drawn) return;
+        context.drawImage(blend === 1 ? b : a, 0, 0, view.width, view.height);
+        if (blend > 0 && blend < 1) {
+          context.globalAlpha = blend;
+          context.drawImage(b, 0, 0, view.width, view.height);
+          context.globalAlpha = 1;
+        }
+        drawn = key;
+        return;
+      }
+      const near = loader.nearest(n);
+      if (near === undefined || drawn === `${near}`) return;
+      context.drawImage(loader.picture(near)!, 0, 0, view.width, view.height);
+      drawn = `${near}`;
+    }
+
+    function update(now: number) {
       request = 0;
       const box = root.getBoundingClientRect();
       const travel = box.height - window.innerHeight;
+      if (box.bottom < -window.innerHeight && shown === FRAME_COUNT - 1) return;
       const position = (Math.min(Math.max(-box.top / travel, 0), 1)) * (BEAT_COUNT - 1);
       const target = frameAt(position);
 
-      // Ease out the steps of a mouse wheel; jump straight there after a long leap.
-      if (shown < 0 || Math.abs(target - shown) > 90) shown = target;
-      else shown += (target - shown) * 0.22;
-      if (Math.abs(target - shown) < 0.2) shown = target;
-      else schedule();
+      // Follow the scroll closely: only the steps of a mouse wheel are rounded off.
+      // Once the page stands still, settle on a whole frame.
+      const aim = target === lastTarget ? loader.settle(target) : target;
+      if (shown < 0 || Math.abs(aim - shown) > 60) shown = aim;
+      else shown += (aim - shown) * (1 - Math.exp(-(last ? Math.min(now - last, 50) : 16) / FOLLOW_MS));
+      if (Math.abs(aim - shown) < 0.05) shown = aim;
+      const moving = shown !== loader.settle(target) || target !== lastTarget;
+      lastTarget = target;
+      last = moving ? now : 0;
+      if (moving) schedule();
 
-      const image = loader.nearest(shown);
-      if (image && image !== drawn) {
-        context.drawImage(image, 0, 0, view.width, view.height);
-        drawn = image;
-      }
+      loader.moveTo(shown);
+      draw(shown);
 
       stills.forEach((still, beat) => {
         const near = Math.abs(position - beat) < 0.8;
         if (near && !still.src) {
-          still.onload = schedule;
           still.src = restUrl(beat);
+          still.decode().then(() => {
+            still.dataset.ready = '';
+            schedule();
+          }, () => {});
         }
-        still.style.opacity = shown === RESTS[beat] && still.complete && still.naturalWidth ? '1' : '0';
+        write(`still${beat}`, shown === RESTS[beat] && 'ready' in still.dataset ? '1' : '0', (v) => (still.style.opacity = v));
       });
 
       panels.forEach((panel, beat) => {
         const opacity = panelOpacity(beat, position);
-        panel.style.opacity = String(opacity);
-        panel.style.transform = `translateY(${((beat - position) * 48).toFixed(1)}px)`;
-        panel.inert = opacity < 0.5;
-        dots[beat].dataset.active = String(Math.round(position) === beat);
+        write(`opacity${beat}`, opacity.toFixed(3), (v) => (panel.style.opacity = v));
+        if (opacity > 0) {
+          write(`move${beat}`, ((beat - position) * 48).toFixed(1), (v) => (panel.style.transform = `translate3d(0, ${v}px, 0)`));
+        }
+        write(`inert${beat}`, String(opacity < 0.5), (v) => (panel.inert = v === 'true'));
+        write(`dot${beat}`, String(Math.round(position) === beat), (v) => (dots[beat].dataset.active = v));
       });
 
       // The close-up runs out of the picture on the left: fade it over a longer way there.
       const close = Math.min(Math.max(1 - Math.abs(shown - 168) / 32, 0) * 2, 1);
-      stage.style.setProperty('--fade-left', `${(7 + 23 * close).toFixed(1)}%`);
+      write('close', close.toFixed(2), (v) => stage.style.setProperty('--close', v));
 
       const step = position < 3.75 ? 0 : position < 4.05 ? 1 : 2;
       steps.forEach((item, i) => {
-        item.dataset.state = i < step ? 'done' : i === step ? 'now' : 'next';
+        write(`step${i}`, i < step ? 'done' : i === step ? 'now' : 'next', (v) => (item.dataset.state = v));
       });
       const scan = scanAt(shown);
-      percent.textContent = `${Math.round(scan * 100)}%`;
-      line.style.strokeDashoffset = String(1 - scan);
+      write('percent', `${Math.round(scan * 100)}%`, (v) => (percent.textContent = v));
+      write('line', (1 - scan).toFixed(3), (v) => (line.style.strokeDashoffset = v));
     }
 
     resize();
