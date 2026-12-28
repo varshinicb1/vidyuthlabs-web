@@ -28,43 +28,24 @@ export function UsecasesPage({ onBack, onPreorder }: { onBack: () => void; onPre
       role="dialog"
       aria-label="Sensor catalogue"
     >
-      <div className="max-w-7xl mx-auto px-6 py-12 md:py-20">
-        {/* Header */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-8 mb-14">
-          <div>
-            <button
-              onClick={onBack}
-              autoFocus
-              className="group flex items-center gap-2 text-gray-400 hover:text-gold-400 transition-colors mb-8 cursor-pointer"
-            >
-              <ArrowLeft className="w-5 h-5 group-hover:-translate-x-1 transition-transform" />
-              <span className="text-sm font-bold uppercase tracking-widest">Back</span>
-            </button>
-            <div className="text-gold-400 font-black text-xs uppercase tracking-[0.3em] mb-3">The Sensor Catalogue</div>
-            <h1 className="text-5xl md:text-7xl font-black text-white tracking-tighter leading-none mb-4 uppercase italic">
-              One Reader.<br /><span className="text-gold-400">Many Tests.</span>
-            </h1>
-            <p className="text-lg text-gray-400 max-w-2xl font-medium">
-              Every test has its own sensor strip, so one AnalyteX can run many tests. All of them are in
-              development: the methods are built on published lab work and simulated, not yet
-              lab-validated. Drag any sensor to inspect it.
-            </p>
-          </div>
-          <div className="shrink-0">
-            <button
-              onClick={onPreorder}
-              className="bg-gold-400 hover:bg-gold-300 text-black font-black uppercase tracking-widest px-8 py-4 rounded-full transition-all hover:scale-105 cursor-pointer shadow-[0_0_25px_rgba(212,162,76,0.35)]"
-            >
-              Register interest
-            </button>
-            <p className="text-[10px] text-gray-500 font-bold uppercase tracking-widest mt-3 text-center">
-              AnalyteX device — coming soon
-            </p>
-          </div>
+      <div className="section !pt-6">
+        <button
+          onClick={onBack}
+          autoFocus
+          className="glass sticky top-4 z-10 flex min-h-11 cursor-pointer items-center gap-2 rounded-full pr-5 pl-4 text-[0.9375rem] font-medium"
+        >
+          <ArrowLeft className="h-4 w-4" /> Back
+        </button>
+
+        <div className="mt-12 md:mt-16">
+          <h1 className="headline">One reader. Many tests.</h1>
+          <p className="lede">
+            Every test has its own sensor strip. All of them are in development: the methods are built on published lab work
+            and simulated, not yet lab-validated. Drag any strip to turn it.
+          </p>
         </div>
 
-        {/* Catalogue grid */}
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <div className="mt-12 grid grid-cols-1 gap-5 lg:grid-cols-2">
           {CATALOGUE.map((item, index) => (
             <motion.article
               key={item.id}
@@ -72,54 +53,46 @@ export function UsecasesPage({ onBack, onPreorder }: { onBack: () => void; onPre
               initial={{ opacity: 0, y: 24 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: index * 0.06 }}
-              className="group relative rounded-3xl border border-white/10 bg-gray-900/40 overflow-hidden hover:border-gold-400/40 transition-colors"
+              className="card flex flex-col overflow-hidden"
             >
-              {/* 3D viewer */}
-              <div
-                className="relative h-60"
-                style={{ background: `radial-gradient(120% 90% at 50% 0%, rgba(${item.accent},0.18), transparent 70%)` }}
-              >
+              <div className="relative h-60 bg-[radial-gradient(90%_90%_at_50%_40%,#26262a,transparent_75%)]">
                 <ErrorBoundary>
                   <Suspense fallback={<div className="h-full w-full" />}>
-                    <SpeViewer coating={item.coating} code={item.code} />
+                    <SpeViewer coating={item.coating} />
                   </Suspense>
                 </ErrorBoundary>
-                <span className="absolute left-4 top-4 rounded-full border border-white/10 bg-black/50 px-3 py-1 text-[11px] font-black tracking-widest text-white">
-                  {item.code}
-                </span>
-                <span
-                  className="absolute right-4 top-4 rounded-full px-3 py-1 text-[10px] font-black uppercase tracking-widest"
-                  style={{ background: `rgba(${item.accent},0.16)`, color: `rgb(${item.accent})` }}
-                >
-                  {item.techniques}
-                </span>
               </div>
 
-              {/* Content */}
-              <div className="p-7 md:p-8 border-t border-white/10">
-                <h2 className="text-2xl md:text-3xl font-black text-white uppercase tracking-tight italic">{item.title}</h2>
-                <p className="mt-1 text-sm font-bold" style={{ color: `rgb(${item.accent})` }}>{item.tagline}</p>
-                <p className="mt-4 text-gray-400 text-sm leading-relaxed">{item.description}</p>
+              <div className="flex grow flex-col p-6 sm:p-8">
+                <h2 className="text-3xl font-semibold tracking-tight">{item.title}</h2>
+                <p className="mt-1.5 text-lg leading-snug font-medium text-gold-400">{item.tagline}</p>
+                <p className="mt-4 text-[0.9375rem] leading-relaxed text-muted">{item.description}</p>
 
                 <ul className="mt-5 flex flex-col gap-2.5">
                   {item.whyBuy.map((reason) => (
-                    <li key={reason} className="flex gap-3 text-sm text-gray-200">
-                      <Check className="mt-0.5 h-4 w-4 flex-shrink-0" style={{ color: `rgb(${item.accent})` }} />
+                    <li key={reason} className="flex gap-3 text-[0.9375rem] text-white/90">
+                      <Check className="mt-1 h-4 w-4 shrink-0 text-gold-400" />
                       <span>{reason}</span>
                     </li>
                   ))}
                 </ul>
 
-                <div className="mt-6 flex flex-col gap-4 border-t border-white/10 pt-5 sm:flex-row sm:items-center sm:justify-between">
-                  <div className="text-xs">
-                    <div className="font-mono text-gray-300">{item.analytes}</div>
-                    <div className="mt-0.5 text-gray-600 uppercase tracking-wider font-bold text-[10px]">For: {item.forWho}</div>
-                  </div>
-                  <button
-                    onClick={onPreorder}
-                    className="shrink-0 inline-flex items-center justify-center gap-2 bg-white text-black hover:bg-gold-400 font-black uppercase tracking-widest text-sm px-6 py-3 rounded-full transition-all cursor-pointer"
-                  >
-                    Register interest <ArrowRight className="w-4 h-4" />
+                <dl className="mt-6 grid gap-1.5 text-sm">
+                  {[
+                    ['Tests for', item.analytes],
+                    ['Method', item.techniques],
+                    ['For', item.forWho],
+                    ['Code', item.code],
+                  ].map(([label, value]) => (
+                    <div key={label} className="flex gap-3">
+                      <dt className="w-20 shrink-0 text-dim">{label}</dt>
+                      <dd className="text-white/85">{value}</dd>
+                    </div>
+                  ))}
+                </dl>
+                <div className="mt-auto pt-7">
+                  <button onClick={onPreorder} className="button glass">
+                    Register interest <ArrowRight className="h-4 w-4" />
                   </button>
                 </div>
               </div>
@@ -127,20 +100,10 @@ export function UsecasesPage({ onBack, onPreorder }: { onBack: () => void; onPre
           ))}
         </div>
 
-        {/* Footer CTA */}
-        <div className="mt-16 text-center">
-          <div className="bg-gold-400 p-10 md:p-14 rounded-[3rem] text-black">
-            <h2 className="text-3xl md:text-5xl font-black uppercase tracking-tighter mb-3 italic">Be first to know.</h2>
-            <p className="text-base md:text-lg font-bold mb-8 opacity-80">
-              AnalyteX and its sensor kits are in development. Register your interest and we will write when they are ready.
-            </p>
-            <button
-              onClick={onPreorder}
-              className="bg-black text-white px-12 py-4 rounded-full font-black uppercase tracking-widest hover:scale-105 transition-transform cursor-pointer"
-            >
-              Register interest
-            </button>
-          </div>
+        <div className="pt-24 text-center">
+          <h2 className="headline">Be first to know.</h2>
+          <p className="lede mx-auto">Register your interest and we will write when the sensor kits are ready.</p>
+          <button onClick={onPreorder} className="button button-gold mt-8">Register interest</button>
         </div>
       </div>
       <SiteFooter />

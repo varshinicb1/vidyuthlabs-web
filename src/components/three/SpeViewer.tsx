@@ -2,14 +2,14 @@ import { Suspense } from 'react';
 import { Canvas } from '@react-three/fiber';
 import { OrbitControls } from '@react-three/drei';
 import { SpeChip } from './SpeChip';
+import { Studio } from './Studio';
 import { LazyMount } from './LazyMount';
 
 /**
- * Interactive 3D viewer for a single SPE. Drag to rotate; auto-rotates when
- * idle. Each catalogue card mounts its own instance once it scrolls into view
+ * Interactive 3D viewer for a single NanoX strip. Drag to rotate. Each catalogue card mounts its own instance once it scrolls into view
  * (see LazyMount).
  */
-export function SpeViewer({ coating, code }: { coating: string; code: string }) {
+export function SpeViewer({ coating }: { coating: string }) {
   return (
     <LazyMount
       className="h-full w-full"
@@ -21,17 +21,16 @@ export function SpeViewer({ coating, code }: { coating: string; code: string }) 
     >
       <Canvas
         dpr={[1, 1.6]}
-        camera={{ position: [0, 0, 5.4], fov: 42 }}
-        gl={{ antialias: true, alpha: true }}
+        camera={{ position: [0, 0.15, 4.4], fov: 40 }}
+        gl={{ antialias: true, alpha: true, toneMappingExposure: 1.35 }}
+        onCreated={({ camera }) => {
+          camera.near = 1.5; // so 0.05 mm of print still sorts in depth
+          camera.updateProjectionMatrix();
+        }}
       >
-        <ambientLight intensity={0.9} />
-        <hemisphereLight args={['#ffffff', '#1a2028', 0.7]} />
-        <directionalLight position={[3, 5, 6]} intensity={2.4} />
-        <directionalLight position={[-5, 2, 3]} intensity={0.9} color="#00e5ff" />
-        <pointLight position={[0, 1, 4]} intensity={1.3} color="#ffffff" />
-        <pointLight position={[0, 2, 3]} intensity={0.7} color={coating} />
+        <Studio />
         <Suspense fallback={null}>
-          <SpeChip coating={coating} code={code} />
+          <SpeChip coating={coating} />
         </Suspense>
         <OrbitControls
           enableZoom={false}

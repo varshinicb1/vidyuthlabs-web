@@ -1,0 +1,4 @@
+/film/*
+  Cache-Control: public, max-age=86400
+/uses/*
+  Cache-Control: public, max-age=86400
